@@ -1,0 +1,7 @@
+trial_id,motion_correct_answer,color_correct_answer,coherence,direction1,direction2,congruency,count_color1,count_color2,color1,color2,majority_direction,task_phase,group_id,majority_color,trial_type
+1,f,j,1,left,left,incongruent,233,26,blue,yellow,left,practice,effort,blue,motion
+2,j,f,0.85,right,right,incongruent,220,30,yellow,blue,right,practice,effort,yellow,motion
+3,j,j,0.9,right,right,congruent,246,28,orange,purple,right,practice,effort,orange,motion
+4,f,j,0.95,left,left,incongruent,216,29,orange,purple,left,practice,effort,orange,motion
+5,j,f,0.9,right,left,incongruent,232,34,yellow,blue,right,practice,effort,yellow,motion
+6,f,f,0.95,left,left,congruent,235,25,purple,orange,left,practice,effort,purple,motion

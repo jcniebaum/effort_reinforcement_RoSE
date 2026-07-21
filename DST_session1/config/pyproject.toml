@@ -1,0 +1,54 @@
+# =============================================================================
+# DST session 1 (dot-motion inhibition + task switching) — uv configuration
+#
+# Pattern follows EYNA Helix User Guide 5.3.8. Install with:
+#
+#     cd DST_session1/config
+#     uv sync
+#
+# =============================================================================
+
+[project]
+name = "dst-session1"
+version = "0.1.0"
+description = "DST session 1: effort-reinforcement decision-making task (dot-motion inhibition + task switching), EYNA Helix eye tracking"
+requires-python = ">=3.11,<3.12"
+authors = [
+    { name = "T.R. Hayes", email = "taylor.hayes@eyna.us" },
+    { name = "Jesse Niebaum", email = "jcniebaum@ucdavis.edu" },
+    { name = "Quincy Ryan", email = "qmryan@ucdavis.edu" },
+]
+readme = "../docs/DST_session1_readme.md"
+dependencies = [
+    # 2025.2.x: first PsychoPy line with Python 3.11 wheels.
+    "psychopy>=2025.2.0,<2026.0.0",
+    "numba>=0.60.0,<0.61.0",
+    "scikit-learn>=1.5.2,<2.0.0",
+    # Keep on the 4.10.x line (4.13.x has no prebuilt macOS wheels).
+    "opencv-python>=4.10.0,<4.11.0",
+    "pybind11>=2.13.6,<3.0.0",
+    "pyqt6>=6.1.0,<7.0.0",
+    "opencv-python-headless>=4.10.0,<4.11.0",
+    # wxPython (transitive PsychoPy dep). 4.2.5 is the first release with cp311
+    # wheels on all platforms — no per-OS split needed under 3.11.
+    "wxpython>=4.2.5",
+    # EYNA owns pypylon (linux-only marker) — don't declare pypylon here.
+    "eyna",
+    "pypylon>=26.6",
+]
+
+[dependency-groups]
+dev = [
+    "ipdb>=0.13.13,<1",
+    "debugpy>=1.8.0,<2",
+]
+
+# package-mode=false equivalent: this project is an environment, not a package.
+[tool.uv]
+package = false
+
+# Toggle the eyna source below depending on environment:
+#   EYNA helix rig:  eyna = { path = "/opt/eyna" }
+#   Laptop/develop:  eyna = { path = "../develop/eyna-5.3.8-py3-none-any.whl" }
+[tool.uv.sources]
+eyna = { path = "/opt/eyna" }

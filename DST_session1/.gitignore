@@ -1,0 +1,12 @@
+# Participant data — never commit
+data/
+
+# uv virtual environment (recreated by uv sync)
+config/.venv/
+
+# Python cruft
+__pycache__/
+*.pyc
+
+# macOS cruft
+.DS_Store
