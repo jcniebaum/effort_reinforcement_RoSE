@@ -617,7 +617,7 @@ def show_s2_reward_training_instructions(inhib_config, image_paths):
         background_image=image_paths['standard_background']
     )
     show_instructions(
-        text="\n\n\n\n\n\nIf you see these aliens at the top of the screen, they can deliver space treasure!",
+        text="\n\n\n\n\n\nIf you see these aliens at the bottom of the screen, they can deliver space treasure!",
         background_image=image_paths['reward_aliens']
     )
     show_instructions(
