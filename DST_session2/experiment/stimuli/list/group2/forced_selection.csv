@@ -1,0 +1,11 @@
+trial_id,motion_correct_answer,color_correct_answer,coherence,direction1,direction2,congruency,count_color1,count_color2,color1,color2,majority_direction,task_phase,group_id,majority_color,trial_type
+1,j,f,0.85,right,right,incongruent,206,29,purple,orange,right,forced_choice,effort,purple,forced_choice
+2,j,f,0.9,right,left,incongruent,232,34,yellow,blue,right,forced_choice,effort,yellow,forced_choice
+3,f,j,1,left,left,incongruent,240,34,blue,yellow,left,forced_choice,effort,blue,forced_choice
+4,j,j,0.9,right,right,congruent,214,30,orange,purple,right,forced_choice,effort,orange,forced_choice
+5,f,j,1,left,left,incongruent,233,26,blue,yellow,left,forced_choice,effort,blue,forced_choice
+6,j,j,0.9,right,right,congruent,246,28,orange,purple,right,forced_choice,effort,orange,forced_choice
+7,j,f,0.85,right,right,incongruent,220,30,yellow,blue,right,forced_choice,effort,yellow,forced_choice
+8,f,j,0.95,left,left,incongruent,230,34,orange,purple,left,forced_choice,effort,orange,forced_choice
+9,f,f,0.95,left,left,congruent,206,31,purple,orange,left,forced_choice,effort,purple,forced_choice
+10,j,f,0.85,right,right,incongruent,248,32,purple,orange,right,forced_choice,effort,purple,forced_choice

@@ -1,0 +1,6 @@
+participant_id,trial_type,trial_id,group_id,count_color1,count_color2,color1,color2,direction1,direction2,majority_direction,coherence,congruence,motion_correct_answer,color_correct_answer,response,correct,response_time,iteration_inhibition
+98764,motion,1,performance,233,26,blue,yellow,left,left,left,1.0,incongruent,f,j,f,True,1.2225674582878128,4
+98764,motion,2,performance,220,30,yellow,blue,right,right,right,0.85,incongruent,j,f,j,True,0.4639032499981113,4
+98764,motion,3,performance,246,28,orange,purple,right,right,right,0.9,congruent,j,j,j,True,1.3973634166759439,4
+98764,motion,4,performance,216,29,orange,purple,left,left,left,0.95,incongruent,f,j,f,True,0.4461885833297856,4
+98764,motion,5,performance,232,34,yellow,blue,right,left,right,0.9,incongruent,j,f,f,False,0.20706408331170678,4

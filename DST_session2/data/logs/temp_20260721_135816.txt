@@ -1,0 +1,345 @@
+================================================================
+Script started at: Tue Jul 21 13:58:16 PDT 2026
+Script path: ./run_experiment.bash
+Log file: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/temp_20260721_135816.txt
+================================================================
+Current working Directory: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2
+[2026-07-21 13:58:16] Starting dependency checks
+
+
+================================================================
+Checking for dependencies
+----------------------------------------------------------------
+Checking for uv
+uv installed ✅
+[2026-07-21 13:58:16] uv version 0.11.23 detected ✅ (uv manages Python 3.11 automatically)
+================================================================
+
+================================================================
+[2026-07-21 13:58:16] Preparing uv environment in: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2
+================================================================
+
+================================================================
+[2026-07-21 13:58:16] Installing experiment dependencies (uv sync)
+----------------------------------------------------------------
+Resolved 297 packages in 35ms
+Checked 280 packages in 87ms
+================================================================
+
+[2026-07-21 13:58:16] Dependencies installed successfully
+================================================================
+
+================================================================
+[2026-07-21 13:58:16] Running Experiment with uv (Python 3.11, uv-managed)
+----------------------------------------------------------------
+2026-07-21 13:58:18.621 Python[9985:5496823] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+EYNA modules not available (dlopen(/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)) — EYNA_MOCK=1, continuing with mocks
+DEBUG    [dst_main_experiment_s2] Faulthandler enabled
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] DST SESSION 2 — PSYCHOPY + EYNA EYETRACKER
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+[1/9] Collecting experiment information...
+DEBUG    [utils.general_utils] Data root: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data
+DEBUG    [utils.general_utils] Calculated group ID: 2
+DEBUG    [utils.general_utils] Session info written to /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/session_info_6789_20260721_1358.txt
+INFO     [utils.general_utils] EYNA timing log: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/experiment/subject_6789_20260721_1358_timing.csv
+INFO     [utils.general_utils] Behavioral data: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/experiment/
+INFO     [dst_main_experiment_s2] Experimenter: jesse | Subject: 6789 | Group: 2
+INFO     [dst_main_experiment_s2] 
+[2/9] Setting up display windows...
+INFO     [utils.general_utils] Windows created — GUI: [3840 2160], Stimulus: [2880 1800]
+INFO     [dst_main_experiment_s2] 
+[3/9] Configuring timing system...
+INFO     [utils.general_utils] Timing configured — self-paced trials at 60Hz
+INFO     [dst_main_experiment_s2] 
+[4/9] Loading stimulus images...
+INFO     [dst_main_experiment_s2] 
+[5/9] Initializing calibration interface...
+INFO     [utils.eyna_utils] MockCalibrate created (EYNA_MOCK) — no calibration UI will be shown
+INFO     [dst_main_experiment_s2] 
+[6/9] Setting up eyetracker system...
+INFO     [utils.eyna_utils] EYNA_MOCK=1 — skipping calibration; behavioral-only session with mock eyetracker
+INFO     [dst_main_experiment_s2] SUCCESS: Behavioral-only mode
+INFO     [dst_main_experiment_s2] 
+[7/9] Validating experiment setup...
+INFO     [utils.eyna_utils] Behavioral validation passed — ready to run trials in behavioral mode
+INFO     [dst_main_experiment_s2] 
+[8/9] Running timing warm-up...
+INFO     [dst_main_experiment_s2] 
+[9/9] Behavioral-only mode — no eye tracking recording
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] PART A: Response Inhibition
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+STEP 10A1: Motion practice
+INFO     [dst_main_experiment_s2]   Running motion practice...
+INFO     [utils.trial_runner] Practice attempt 1 (need 4 correct)
+INFO     [utils.trial_runner] Starting block 'motion_practice' (6 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 1) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 2) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 3) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 4) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 5) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 6) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'motion_practice' complete — 6 trials
+INFO     [utils.trial_runner] Attempt 1: 6 / 6 correct
+INFO     [dst_main_experiment_s2]   Motion practice complete
+INFO     [dst_main_experiment_s2]   Running color practice...
+INFO     [utils.trial_runner] Practice attempt 1 (need 4 correct)
+INFO     [utils.trial_runner] Starting block 'color_practice' (6 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 7) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 8) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 9) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 10) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 11) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 12) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'color_practice' complete — 6 trials
+INFO     [utils.trial_runner] Attempt 1: 6 / 6 correct
+INFO     [dst_main_experiment_s2]   Color practice complete
+INFO     [dst_main_experiment_s2] 
+STEP 10A3: Baseline free choice
+INFO     [utils.trial_runner] Starting block 'baseline' (20 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 13) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 14) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 15) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 16) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 17) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 18) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 19) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 20) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 21) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 22) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 23) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 24) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 25) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 26) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 27) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 28) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 29) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 30) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 31) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 32) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'baseline' complete — 20 trials
+INFO     [utils.dst_trials] Median RT baseline (phase=baseline): 0.471 s
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] TRAINING PHASE
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+STEP 11a: Reward Training
+INFO     [utils.eyna_utils] Section calibration: behavioral-only mode — skipping
+INFO     [utils.trial_runner] Starting block 'training' (60 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 33) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 34) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 35) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 36) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 37) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 38) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 39) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 40) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 41) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 42) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 43) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 44) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 45) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 46) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 47) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 48) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 49) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 50) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 51) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 52) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 53) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 54) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 55) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 56) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 57) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 58) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 59) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 60) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 61) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 62) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 63) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 64) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 65) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 66) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 67) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 68) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 69) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 70) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 71) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 72) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 73) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 74) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 75) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 76) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 77) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 78) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 79) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 80) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 81) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 82) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 83) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 84) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 85) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 86) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 87) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 88) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 89) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 90) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 91) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 92) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'training' complete — 60 trials
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] POST-TRAINING TEST — Inhibition
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+STEP 11b: Inhibition post-training test
+INFO     [utils.eyna_utils] Section calibration: behavioral-only mode — skipping
+INFO     [utils.trial_runner] Starting block 'test' (20 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 93) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 94) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 95) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 96) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 97) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 98) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 99) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 100) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 101) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 102) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 103) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 104) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 105) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 106) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 107) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 108) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 109) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 110) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 111) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 112) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'test' complete — 20 trials
+INFO     [utils.dst_trials] Median RT baseline (phase=test): 0.447 s
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] PART B: Task Switching (post-training)
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+STEP 10B0: Switch-task mission intro
+INFO     [utils.eyna_utils] Section calibration: behavioral-only mode — skipping
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+STEP 10B1: Switch color practice
+INFO     [utils.trial_runner] Practice attempt 1 (need 4 correct)
+INFO     [utils.trial_runner] Starting block 'color_practice_switch' (5 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 113) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 114) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 115) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 116) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 117) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'color_practice_switch' complete — 5 trials
+INFO     [utils.trial_runner] Attempt 1: 4 / 5 correct
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+STEP 10B2: Switch shape practice
+INFO     [utils.trial_runner] Practice attempt 1 (need 4 correct)
+INFO     [utils.trial_runner] Starting block 'shape_practice_switch' (5 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 118) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 119) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 120) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 121) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 122) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'shape_practice_switch' complete — 5 trials
+INFO     [utils.trial_runner] Attempt 1: 5 / 5 correct
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+STEP 10B3: Switch mixed practice
+INFO     [utils.trial_runner] Practice attempt 1 (need 4 correct)
+INFO     [utils.trial_runner] Starting block 'mixed_practice_switch' (5 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 123) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 124) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 125) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 126) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 127) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'mixed_practice_switch' complete — 5 trials
+INFO     [utils.trial_runner] Attempt 1: 4 / 5 correct
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+STEP 10B4: Switch mission explanations
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] POST-TRAINING TEST — Switch
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+STEP 11c: Switch post-training test
+INFO     [utils.eyna_utils] Section calibration: behavioral-only mode — skipping
+INFO     [utils.trial_runner] Starting block 'test_switch' (21 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 128) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 129) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 130) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 131) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 132) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 133) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 134) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 135) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 136) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 137) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 138) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 139) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 140) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 141) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 142) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 143) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 144) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 145) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 146) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 147) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 148) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'test_switch' complete — 21 trials
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] SUCCESS: Session 2 completed!
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+CLEANING UP...
+INFO     [utils.general_utils] Starting cleanup...
+INFO     [utils.general_utils] Closing eyetracker...
+INFO     [utils.general_utils] Closing windows and files...
+Warning: Could not import protected modules: dlopen(/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)
+14.3733 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+14.4156 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+41.9538 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+41.9556 	WARNING 	User requested fullscreen with size [1920 1080], but screen is actually [1440, 900]. Using actual size
+43.2749 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+43.2964 	WARNING 	t of last frame was 1342.87ms (=1/0)
+43.6506 	WARNING 	t of last frame was 363.94ms (=1/2)
+43.6549 	WARNING 	t of last frame was 358.47ms (=1/2)
+44.8328 	WARNING 	t of last frame was 1177.89ms (=1/0)
+44.9657 	WARNING 	t of last frame was 1315.13ms (=1/0)
+44.9687 	WARNING 	t of last frame was 135.93ms (=1/7)
+46.0705 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+46.0768 	WARNING 	t of last frame was 1111.03ms (=1/0)
+46.5254 	WARNING 	t of last frame was 168.28ms (=1/5)
+48.5153 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+INFO     [utils.general_utils] Cleanup complete.
+INFO     [dst_main_experiment_s2] Session 2 complete. Data saved to ../data/
+[2026-07-21 14:11:21] Experiment completed successfully ✅
+================================================================
+
+[2026-07-21 14:11:21] Script completed successfully at: Tue Jul 21 14:11:21 PDT 2026
+==========================================
+Full log saved to: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/temp_20260721_135816.txt
+==========================================

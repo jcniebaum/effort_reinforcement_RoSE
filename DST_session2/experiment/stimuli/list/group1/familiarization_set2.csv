@@ -1,0 +1,12 @@
+trial_id,high_switch,low_switch,high_rule,low_rule,color,shape,high_correct,low_correct,congruency,high_correct_dimension,low_correct_dimension,high_stim,low_stim,familiarization_set,group_id
+1,start,start,shape,shape,blue,rocket,j,j,incongruent,rocket,rocket,images/sbr.png,images/sbr.png,2,performance
+2,switch,repeat,color,shape,orange,planet,j,f,incongruent,orange,planet,images/cop.png,images/sop.png,2,performance
+3,switch,repeat,shape,shape,orange,rocket,j,j,congruent,rocket,rocket,images/sor.png,images/sor.png,2,performance
+4,repeat,repeat,shape,shape,orange,planet,f,f,incongruent,planet,planet,images/sop.png,images/sop.png,2,performance
+5,switch,repeat,color,shape,blue,planet,f,f,congruent,blue,planet,images/cbp.png,images/sbp.png,2,performance
+6,switch,switch,shape,color,blue,rocket,j,f,incongruent,rocket,blue,images/sbr.png,images/cbr.png,2,performance
+7,switch,repeat,color,color,orange,rocket,j,j,congruent,orange,orange,images/cor.png,images/cor.png,2,performance
+8,switch,repeat,shape,color,blue,planet,f,f,congruent,planet,blue,images/sbp.png,images/cbp.png,2,performance
+9,switch,repeat,color,color,orange,rocket,j,j,congruent,orange,orange,images/cor.png,images/cor.png,2,performance
+10,switch,repeat,shape,color,orange,planet,f,j,incongruent,planet,orange,images/sop.png,images/cop.png,2,performance
+11,switch,repeat,color,color,blue,rocket,f,f,incongruent,blue,blue,images/cbr.png,images/cbr.png,2,performance

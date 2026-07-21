@@ -1,0 +1,10 @@
+Subject:            6789
+Experimenter:       jesse
+Group:              2
+Started:            20260721 1358
+Action:             fresh_run
+
+Dev run:            no
+Debug mode:         no
+Skip instructions:  no
+Auto keypress:      no

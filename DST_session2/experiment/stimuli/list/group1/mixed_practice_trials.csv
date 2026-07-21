@@ -1,0 +1,6 @@
+trial_id,shape,color,color_answer,shape_answer,group_id,rule_type,color_stim,shape_stim
+1,rocket,blue,f,j,performance,shape,images/cbr.png,images/sbr.png
+2,rocket,orange,j,j,performance,color,images/cor.png,images/sor.png
+3,planet,blue,f,f,performance,color,images/cbp.png,images/sbp.png
+4,planet,orange,f,f,performance,shape,images/cbp.png,images/sop.png
+5,rocket,orange,j,j,performance,shape,images/cor.png,images/sor.png

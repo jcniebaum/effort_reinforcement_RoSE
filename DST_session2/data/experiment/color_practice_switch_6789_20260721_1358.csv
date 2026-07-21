@@ -1,0 +1,6 @@
+participant_id,group_id,jitter,rule_type,trial_id,shape,color,color_answer,shape_answer,response,correct,response_time,total_correct,iteration_switch
+6789,effort,0.8493796233304123,color,1,rocket,blue,f,j,f,True,2.9372237083734944,1,1
+6789,effort,0.9782090777645498,color,2,rocket,orange,j,j,j,True,0.7592842083540745,2,1
+6789,effort,0.915187528896978,color,3,planet,blue,f,f,f,True,0.3312896667048335,3,1
+6789,effort,0.8164831968683003,color,4,planet,orange,j,f,f,False,0.4925655000261031,3,1
+6789,effort,0.8766211140187952,color,5,rocket,orange,j,j,j,True,0.5707638333551586,4,1

@@ -1,0 +1,66 @@
+================================================================
+Script started at: Tue Jul 21 01:56:53 PDT 2026
+Script path: ./run_experiment.bash
+Log file: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/temp_20260721_015653.txt
+================================================================
+Current working Directory: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2
+[2026-07-21 01:56:53] Starting dependency checks
+
+
+================================================================
+Checking for dependencies
+----------------------------------------------------------------
+Checking for uv
+uv installed ✅
+[2026-07-21 01:56:53] uv version 0.11.23 detected ✅ (uv manages Python 3.11 automatically)
+================================================================
+
+================================================================
+[2026-07-21 01:56:53] Preparing uv environment in: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2
+================================================================
+
+================================================================
+[2026-07-21 01:56:53] Installing experiment dependencies (uv sync)
+----------------------------------------------------------------
+Resolved 297 packages in 34ms
+Checked 280 packages in 53ms
+================================================================
+
+[2026-07-21 01:56:53] Dependencies installed successfully
+================================================================
+
+================================================================
+[2026-07-21 01:56:53] Running Experiment with uv (Python 3.11, uv-managed)
+----------------------------------------------------------------
+2026-07-21 01:56:55.824 Python[99575:5089990] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+EYNA modules not available (dlopen(/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)) — EYNA_MOCK=1, continuing with mocks
+DEBUG    [dst_main_experiment_s2] Faulthandler enabled
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] DST SESSION 2 — PSYCHOPY + EYNA EYETRACKER
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+[1/9] Collecting experiment information...
+DEBUG    [utils.general_utils] Data root: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data
+DEBUG    [utils.general_utils] Calculated group ID: 2
+DEBUG    [utils.general_utils] Session info written to /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/session_info_98765_20260721_0157.txt
+INFO     [utils.general_utils] EYNA timing log: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/experiment/subject_98765_20260721_0157_timing.csv
+INFO     [utils.general_utils] Behavioral data: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/experiment/
+INFO     [dst_main_experiment_s2] Experimenter: jesse | Subject: 98765 | Group: 2
+INFO     [dst_main_experiment_s2] 
+[2/9] Setting up display windows...
+INFO     [utils.general_utils] Windows created — GUI: [3840 2160], Stimulus: [2880 1800]
+INFO     [dst_main_experiment_s2] 
+[3/9] Configuring timing system...
+INFO     [utils.general_utils] Timing configured — self-paced trials at 60Hz
+INFO     [dst_main_experiment_s2] 
+[4/9] Loading stimulus images...
+INFO     [dst_main_experiment_s2] 
+[5/9] Initializing calibration interface...
+INFO     [utils.eyna_utils] MockCalibrate created (EYNA_MOCK) — no calibration UI will be shown
+[2026-07-21 01:57:39] Experiment completed successfully ✅
+================================================================
+
+[2026-07-21 01:57:39] Script completed successfully at: Tue Jul 21 01:57:39 PDT 2026
+==========================================
+Full log saved to: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/temp_20260721_015653.txt
+==========================================

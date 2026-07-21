@@ -1,0 +1,105 @@
+================================================================
+Script started at: Tue Jul 21 01:55:03 PDT 2026
+Script path: ./run_experiment.bash
+Log file: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/temp_20260721_015503.txt
+================================================================
+Current working Directory: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2
+[2026-07-21 01:55:03] Starting dependency checks
+
+
+================================================================
+Checking for dependencies
+----------------------------------------------------------------
+Checking for uv
+uv installed ✅
+[2026-07-21 01:55:03] uv version 0.11.23 detected ✅ (uv manages Python 3.11 automatically)
+================================================================
+
+================================================================
+[2026-07-21 01:55:03] Preparing uv environment in: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2
+================================================================
+
+================================================================
+[2026-07-21 01:55:03] Installing experiment dependencies (uv sync)
+----------------------------------------------------------------
+Resolved 297 packages in 213ms
+Installed 14 packages in 62ms
+ + asttokens==3.0.2
+ + debugpy==1.8.21
+ + executing==2.2.1
+ + ipdb==0.13.13
+ + ipython==9.15.0
+ + ipython-pygments-lexers==1.1.1
+ + matplotlib-inline==0.2.2
+ + pexpect==4.9.0
+ + prompt-toolkit==3.0.52
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.3
+ + stack-data==0.6.3
+ + traitlets==5.15.1
+ + wcwidth==0.8.2
+================================================================
+
+[2026-07-21 01:55:04] Dependencies installed successfully
+================================================================
+
+================================================================
+[2026-07-21 01:55:04] Running Experiment with uv (Python 3.11, uv-managed)
+----------------------------------------------------------------
+2026-07-21 01:55:33.380 Python[99482:5087869] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+EYNA modules not available: dlopen(/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)
+DEBUG    [dst_main_experiment_s2] Faulthandler enabled
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] DST SESSION 2 — PSYCHOPY + EYNA EYETRACKER
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+[1/9] Collecting experiment information...
+DEBUG    [utils.general_utils] Data root: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data
+DEBUG    [utils.general_utils] Calculated group ID: 1
+DEBUG    [utils.general_utils] Session info written to /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/session_info_9876_20260721_0156.txt
+INFO     [utils.general_utils] EYNA timing log: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/experiment/subject_9876_20260721_0156_timing.csv
+INFO     [utils.general_utils] Behavioral data: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/experiment/
+INFO     [dst_main_experiment_s2] Experimenter: jesse | Subject: 9876 | Group: 1
+INFO     [dst_main_experiment_s2] 
+[2/9] Setting up display windows...
+INFO     [utils.general_utils] Windows created — GUI: [3840 2160], Stimulus: [2880 1800]
+INFO     [dst_main_experiment_s2] 
+[3/9] Configuring timing system...
+INFO     [utils.general_utils] Timing configured — self-paced trials at 60Hz
+INFO     [dst_main_experiment_s2] 
+[4/9] Loading stimulus images...
+INFO     [dst_main_experiment_s2] 
+[5/9] Initializing calibration interface...
+ERROR    [dst_main_experiment_s2] Experiment error: EYNA not available - cannot initialize calibration display. For a behavioral-only local run, launch with EYNA_MOCK=1.
+INFO     [dst_main_experiment_s2] 
+CLEANING UP...
+INFO     [utils.general_utils] Starting cleanup...
+INFO     [utils.general_utils] Closing windows and files...
+Warning: Could not import protected modules: dlopen(/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)
+56.2600 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+56.4607 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+90.4826 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+90.4832 	WARNING 	User requested fullscreen with size [1920 1080], but screen is actually [1440, 900]. Using actual size
+91.7559 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+91.7738 	WARNING 	t of last frame was 1291.31ms (=1/0)
+INFO     [utils.general_utils] Cleanup complete.
+INFO     [dst_main_experiment_s2] Session 2 complete. Data saved to ../data/
+Traceback (most recent call last):
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/../experiment/experiment.py", line 126, in <module>
+    calibrate_obj = initialize_calibration_display(exp_info, win_gui, win_stim)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/experiment/utils/eyna_utils.py", line 104, in initialize_calibration_display
+    raise RuntimeError(
+RuntimeError: EYNA not available - cannot initialize calibration display. For a behavioral-only local run, launch with EYNA_MOCK=1.
+ERROR: Error running experiment
+Script failed at: Tue Jul 21 01:56:37 PDT 2026
+Exit code: 1
+==========================================
+Full log saved to: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/temp_20260721_015503.txt
+==========================================

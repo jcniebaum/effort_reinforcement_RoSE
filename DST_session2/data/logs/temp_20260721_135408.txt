@@ -1,0 +1,122 @@
+================================================================
+Script started at: Tue Jul 21 13:54:08 PDT 2026
+Script path: ./run_experiment.bash
+Log file: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/temp_20260721_135408.txt
+================================================================
+Current working Directory: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2
+[2026-07-21 13:54:08] Starting dependency checks
+
+
+================================================================
+Checking for dependencies
+----------------------------------------------------------------
+Checking for uv
+uv installed ✅
+[2026-07-21 13:54:09] uv version 0.11.23 detected ✅ (uv manages Python 3.11 automatically)
+================================================================
+
+================================================================
+[2026-07-21 13:54:09] Preparing uv environment in: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2
+================================================================
+
+================================================================
+[2026-07-21 13:54:09] Installing experiment dependencies (uv sync)
+----------------------------------------------------------------
+Resolved 297 packages in 47ms
+Checked 280 packages in 77ms
+================================================================
+
+[2026-07-21 13:54:09] Dependencies installed successfully
+================================================================
+
+================================================================
+[2026-07-21 13:54:09] Running Experiment with uv (Python 3.11, uv-managed)
+----------------------------------------------------------------
+2026-07-21 13:54:12.857 Python[9841:5492176] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+EYNA modules not available (dlopen(/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)) — EYNA_MOCK=1, continuing with mocks
+DEBUG    [dst_main_experiment_s2] Faulthandler enabled
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] DST SESSION 2 — PSYCHOPY + EYNA EYETRACKER
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+[1/9] Collecting experiment information...
+DEBUG    [utils.general_utils] Data root: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data
+DEBUG    [utils.general_utils] Calculated group ID: 1
+DEBUG    [utils.general_utils] Session info written to /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/session_info_98764_20260721_1354.txt
+INFO     [utils.general_utils] EYNA timing log: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/experiment/subject_98764_20260721_1354_timing.csv
+INFO     [utils.general_utils] Behavioral data: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/experiment/
+INFO     [dst_main_experiment_s2] Experimenter: jesse | Subject: 98764 | Group: 1
+INFO     [dst_main_experiment_s2] 
+[2/9] Setting up display windows...
+INFO     [utils.general_utils] Windows created — GUI: [3840 2160], Stimulus: [2880 1800]
+INFO     [dst_main_experiment_s2] 
+[3/9] Configuring timing system...
+INFO     [utils.general_utils] Timing configured — self-paced trials at 60Hz
+INFO     [dst_main_experiment_s2] 
+[4/9] Loading stimulus images...
+INFO     [dst_main_experiment_s2] 
+[5/9] Initializing calibration interface...
+INFO     [utils.eyna_utils] MockCalibrate created (EYNA_MOCK) — no calibration UI will be shown
+INFO     [dst_main_experiment_s2] 
+[6/9] Setting up eyetracker system...
+INFO     [utils.eyna_utils] EYNA_MOCK=1 — skipping calibration; behavioral-only session with mock eyetracker
+INFO     [dst_main_experiment_s2] SUCCESS: Behavioral-only mode
+INFO     [dst_main_experiment_s2] 
+[7/9] Validating experiment setup...
+INFO     [utils.eyna_utils] Behavioral validation passed — ready to run trials in behavioral mode
+INFO     [dst_main_experiment_s2] 
+[8/9] Running timing warm-up...
+INFO     [dst_main_experiment_s2] 
+[9/9] Behavioral-only mode — no eye tracking recording
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] PART A: Response Inhibition
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+STEP 10A1: Motion practice
+INFO     [dst_main_experiment_s2]   Running motion practice...
+INFO     [utils.trial_runner] Practice attempt 1 (need 4 correct)
+INFO     [utils.trial_runner] Starting block 'motion_practice' (6 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 1) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 2) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 3) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 4) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 5) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 6) — skipping verify check for this trial
+Warning: Could not import protected modules: dlopen(/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)
+17.5705 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+17.7023 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+203.5421 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+203.5437 	WARNING 	User requested fullscreen with size [1920 1080], but screen is actually [1440, 900]. Using actual size
+204.8808 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+204.8976 	WARNING 	t of last frame was 1355.61ms (=1/0)
+205.2784 	WARNING 	t of last frame was 392.76ms (=1/2)
+205.2889 	WARNING 	t of last frame was 391.30ms (=1/2)
+207.9989 	WARNING 	t of last frame was 2710.04ms (=1/0)
+208.1381 	WARNING 	t of last frame was 2859.64ms (=1/0)
+208.1429 	WARNING 	t of last frame was 144.02ms (=1/6)
+213.8197 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+213.8373 	WARNING 	t of last frame was 5699.28ms (=1/0)
+213.8628 	WARNING 	t of last frame was 25.44ms (=1/39)
+214.3293 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+WARNING  [dst_main_experiment_s2] Shutdown requested: 0
+INFO     [dst_main_experiment_s2] 
+CLEANING UP...
+INFO     [utils.general_utils] Starting cleanup...
+INFO     [utils.general_utils] Closing eyetracker...
+INFO     [utils.general_utils] Closing windows and files...
+INFO     [utils.general_utils] Cleanup complete.
+INFO     [utils.general_utils] Quit requested — exiting
+[2026-07-21 13:58:07] Experiment completed successfully ✅
+================================================================
+
+[2026-07-21 13:58:07] Script completed successfully at: Tue Jul 21 13:58:07 PDT 2026
+==========================================
+Full log saved to: /Users/jesseniebaum/Desktop/RoSE_CURRENT/DST_session2/data/logs/temp_20260721_135408.txt
+==========================================
