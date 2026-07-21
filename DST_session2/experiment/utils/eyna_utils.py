@@ -1,23 +1,10 @@
 import logging
-import os
 from psychopy import visual, core
 from pathlib import Path
 from typing import Dict, Any, Optional
 from . import general_utils
 
 logger = logging.getLogger(__name__)
-
-# ── Mock mode ─────────────────────────────────────────────────────────── #
-# EYNA_MOCK=1 replaces the entire EYNA stack (Calibrate / Eyetracker /
-# VerifyCheck) with no-op stand-ins so the experiment runs behavioral-only on
-# machines where EYNA cannot load (e.g. macOS dev laptops — eyna_core ships
-# compiled binaries built for the lab platform).
-#
-# Deliberately an env var, NOT automatic fallback: if EYNA breaks on a lab
-# machine we want a loud failure, never a silent behavioral-only session.
-#
-# Usage:  EYNA_MOCK=1 ./run_experiment.bash
-MOCK_EYNA = os.environ.get("EYNA_MOCK", "").strip().lower() in ("1", "true", "yes")
 
 # Check if EYNA is available
 EYNA_AVAILABLE = True
@@ -28,68 +15,8 @@ try:
     EYNA_AVAILABLE = True
     logger.info("EYNA modules loaded successfully")
 except ImportError as e:
-    if MOCK_EYNA:
-        logger.warning("EYNA modules not available (%s) — EYNA_MOCK=1, continuing with mocks", e)
-    else:
-        logger.critical("EYNA modules not available: %s", e)
+    logger.critical("EYNA modules not available: %s", e)
     EYNA_AVAILABLE = False
-
-
-# ------------------------------------------------------------------ #
-# Mock EYNA objects (EYNA_MOCK=1)                                     #
-#                                                                      #
-# Minimal surface: every attribute/method that experiment.py,          #
-# trial_runner.py, dst_trials.py, dst_instructions.py, and             #
-# general_utils.handle_experiment_cleanup() touch on the real objects. #
-# eye_tracking_enabled=False routes all of that code down its existing #
-# behavioral-only branches, so the mocks mostly just need to exist.    #
-# ------------------------------------------------------------------ #
-
-class MockCalibrate:
-    """Stands in for eyna.calibrate.Calibrate. Never shows a UI."""
-    eye_tracking_enabled = False   # show_startup_calibration_prompt() checks this
-
-    def __init__(self, *args, **kwargs):
-        logger.info("MockCalibrate created (EYNA_MOCK) — no calibration UI will be shown")
-
-    def run(self):
-        return {'mode': 'mock', 'eye_tracking_enabled': False}
-
-
-class MockEyetracker:
-    """Stands in for eyna.eyetracker.Eyetracker in behavioral-only mode."""
-    eye_tracking_enabled = False   # gates recording, EYNA writes, verify checks,
-                                   # section recalibration, pre-cal prompts
-    is_recording         = False   # checked in handle_experiment_cleanup()
-    current_trial        = None
-    calibration_manager  = None    # run_section_calibration() guard
-    camera_manager       = None
-    start_time           = 0.0     # only read inside eye_tracking_enabled branches
-
-    def start_recording(self, trial=None):      pass
-    def stop_recording(self):                   pass
-    def update_current_trial(self, n):          pass   # trial_runner, every trial
-    def add_marker(self, *args, **kwargs):      pass   # trial_runner + dst_trials
-    def write_recalibration_marker(self, *a):   pass
-    def get_current_calibration_data(self):     return None
-    def initialize_capture_mode(self, *a):      pass
-    def close(self):                            pass   # handle_experiment_cleanup()
-
-
-class MockVerifyCheck:
-    """Stands in for eyna.verify_check.VerifyCheck.
-
-    trial_runner._run_verify_check() breaks out before calling run() when
-    eye_tracking_enabled is False, so run() here is a belt-and-braces no-op.
-    """
-    frame_processor          = None
-    current_calibration_data = None
-
-    def run(self, *args, **kwargs):
-        return True
-
-    def restore_calibration_settings_from_file(self, *args, **kwargs):
-        pass
 
 ################################################################
 # EYNA EYETRACKER SETUP
@@ -97,13 +24,9 @@ class MockVerifyCheck:
 
 def initialize_calibration_display(exp_info, win_gui, win_stim):
     """Initialize calibration object and display EYNA logo."""
-    if MOCK_EYNA:
-        return MockCalibrate(exp_info, win_gui, win_stim)
-
     if not EYNA_AVAILABLE:
         raise RuntimeError(
-            "EYNA not available - cannot initialize calibration display. "
-            "For a behavioral-only local run, launch with EYNA_MOCK=1."
+            "EYNA not available - cannot initialize calibration display"
         )
 
     # Create initial calibration object - this displays the logo immediately
@@ -115,15 +38,9 @@ def setup_eyetracking_system(exp_info, win_gui, win_stim, global_clock, base_dir
     """Complete the eyetracking system setup using the existing calibration object."""
     logger.debug("Entered setup_eyetracking_system, calibrate = %s", calibrate)
 
-    if MOCK_EYNA:
-        logger.info("EYNA_MOCK=1 — skipping calibration; behavioral-only session with mock eyetracker")
-        calibration_data = {'mode': 'mock', 'eye_tracking_enabled': False}
-        return MockEyetracker(), calibration_data, MockVerifyCheck()
-
     if not EYNA_AVAILABLE:
         raise RuntimeError(
-            "EYNA not available - cannot setup eyetracking system. "
-            "For a behavioral-only local run, launch with EYNA_MOCK=1."
+            "EYNA not available - cannot setup eyetracking system"
         )
 
     # Raw gaze goes to data/EYNA/recorded/subject_{id}/ (template convention,
