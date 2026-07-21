@@ -618,7 +618,7 @@ def show_s2_reward_training_instructions(inhib_config, image_paths):
     )
     show_instructions(
         text="\n\n\n\n\n\nIf you see these aliens at the top of the screen, they can deliver space treasure!",
-        central_image=image_paths['reward_aliens'], central_pos=(0/1080, 375/1080), central_size=(600/1080, 350/1080)
+        background_image=image_paths['reward_aliens']
     )
     show_instructions(
         text="For the upcoming missions, your goal is to get as much space treasure as you can. How much space treasure you get from the aliens depends on two things:\n\n WHICH MISSIONS YOU CHOOSE\n&\nHOW WELL YOU DO ON THE MISSIONS",
@@ -645,10 +645,11 @@ def show_s2_reward_training_instructions(inhib_config, image_paths):
         central_image=inhib_config.color_task_image
     )
     show_instructions(
-        text="\n\n\n\n\n\n\n\n\n\nIf you see these aliens at the top of the screen, they can deliver space treasure!\n\nIf you don't see any aliens before you pick a mission, you can't earn any space treasure.",
-        central_image=image_paths['reward_aliens'], central_pos=(0/1080, 375/1080), central_size=(600/1080, 300/1080)
+        text="\n\n\n\n\n\n\n\n\n\nIf you see these aliens at the bottom of the screen, they can deliver space treasure!\n\nIf you don't see any aliens before you pick a mission, you can't earn any space treasure.",
+        background_image=image_paths['reward_aliens']
     )
     show_instructions(
+        background_image=image_paths['standard_background'],
         text="Are you ready?"
     )
 
