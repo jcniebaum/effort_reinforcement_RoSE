@@ -29,6 +29,8 @@ use `run_until_passed()` instead of `run()`.
 import csv
 import json
 import logging
+import os
+import tempfile
 from pathlib import Path
 from . import general_utils
 
@@ -47,6 +49,91 @@ PRACTICE_RETRY_WAIT_SECS = 2.0  # pause between practice attempts (seconds)
 # ET gaze verification; behavioral data is unaffected.
 MAX_VERIFY_RETRIES = 3
 
+# One integer per on-screen portion of a trial. add_marker(trial, marker_code)
+# writes the code into the `markers` column of raw_data.csv at the moment the
+# portion appears. Ascending order within every trial; a trial writes only the
+# portions it shows. MUST stay in sync with helix.define_marker_key()
+# in ANALYSIS scripts.
+
+MARKERS = {
+    'trial_onset':    1,   # first content flip of the trial (boundary: open)
+    'choice_options': 2,   # ships / task icons shown, awaiting choice
+    'selection':      3,   # post-choice selection highlight shown
+    'cue':            4,   # task cue image (inhibition practice)
+    'fixation':       5,   # fixation screen onset
+    'stimulus':       6,   # dot-motion / switch stimulus onset
+    'response':       7,   # response registered
+    'feedback':       8,   # feedback onset
+    'reward':         9,   # reward image onset (training only)
+    'trial_end':     10,   # trial finished (boundary: close)
+}
+
+_behavioral_writer = None   # one writer shared by every block in a run
+
+class _BehavioralWriter:
+    """Owns the merged behavioral CSV and keeps it crash-safe.
+
+    Whole file rewritten on each add via temp file + os.replace. O(n^2) but n is
+    a few hundred trials — negligible, and it lets the column set grow as new
+    block types appear without ever leaving a half-written file behind.
+    """
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.rows = []
+        # Same-day resume: reload existing rows so we extend, not clobber.
+        if self.path.exists():
+            try:
+                with open(self.path, newline='') as f:
+                    self.rows = list(csv.DictReader(f))
+                logger.info("Behavioral CSV: reloaded %d existing rows from %s",
+                            len(self.rows), self.path.name)
+            except Exception as e:
+                logger.warning("Behavioral CSV: could not reload %s (%s) — starting fresh",
+                               self.path, e)
+                self.rows = []
+
+    def add_row(self, row):
+        self.rows.append(row)
+        self._flush()
+
+    def _fieldnames(self):
+        """Union of keys across all rows, first-seen order (meta columns lead)."""
+        seen = []
+        for r in self.rows:
+            for k in r:
+                if k not in seen:
+                    seen.append(k)
+        return seen
+
+    def _flush(self):
+        fieldnames = self._fieldnames()
+        fd, tmp = tempfile.mkstemp(dir=str(self.path.parent), suffix='.tmp')
+        try:
+            with os.fdopen(fd, 'w', newline='') as f:
+                writer = csv.DictWriter(f, fieldnames=fieldnames, restval='')
+                writer.writeheader()
+                writer.writerows(self.rows)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.path)   # atomic swap
+        except Exception:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+            raise
+
+def _get_behavioral_writer(ctx):
+    """Return the run's shared writer, creating it on first use.
+    One file per participant per day: subject_{id}_{YYYYMMDD}_behavioral.csv in
+    ctx.behavioral_dir. Date-only so a same-day resume continues the same file.
+    """
+    global _behavioral_writer
+    date = ctx.start_time_str[:8]   # YYYYMMDD
+    path = ctx.behavioral_dir / f"subject_{ctx.subject_id}_{date}_behavioral.csv"
+    if _behavioral_writer is None or _behavioral_writer.path != path:
+        _behavioral_writer = _BehavioralWriter(path)
+        logger.info("Behavioral data → %s", path)
+    return _behavioral_writer
 
 class TrialBlock:
     """
@@ -77,6 +164,16 @@ class TrialBlock:
         """
         self.ctx = ctx
 
+    def _mark(self, marker_code):
+        """Send an EYNA marker at the current timestamp, tagged with the UNIQUE
+        absolute trial number (not the per-block stage_trial_num) so it matches
+        update_current_trial() and the trial field of the CSVs. Safe no-op with
+        no eyetracker / in behavioral mode.
+        """
+        if self.ctx.eyetracker:
+            self.ctx.eyetracker.add_marker(self.ctx.absolute_trial_num,
+                                           marker_code=marker_code)
+            
     # ------------------------------------------------------------------ #
     # Public interface                                                     #
     # ------------------------------------------------------------------ #
@@ -104,7 +201,7 @@ class TrialBlock:
         results = []
         logger.info("Starting block '%s' (%d trials)", output_name, len(trials))
 
-        output = self._open_output(output_name)
+        writer = _get_behavioral_writer(self.ctx)
         # Write step_label (e.g. "10A3 - baseline free choice") not output_name
         # (e.g. "baseline") so that should_run() comparisons work correctly on
         # resume. step_label parses as (10, 'a', 3, ...) which is comparable to
@@ -112,22 +209,23 @@ class TrialBlock:
         # NOTE: if a crash happens mid-block, current_step will be set but
         # last_completed_step will not — the resume dialog shows this difference.
         self._write_session_state(current_step=self._step_label)
-        try:
-            for stage_trial_num, row in enumerate(trials, 1):
-                self.ctx.absolute_trial_num += 1
-                self._update_gui_status(output_name, stage_trial_num, len(trials))
-                self._run_verify_check()
-                if self.ctx.eyetracker:
-                    self.ctx.eyetracker.update_current_trial(self.ctx.absolute_trial_num)
-                result = self.run_single_trial(row, stage_trial_num)
-                self._write_row(output, result, write_header=(stage_trial_num == 1))
-                results.append(result)
-                if self.ctx.eyetracker:
-                    self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=2)  # end of trial
+        # No try/finally around the loop: the behavioral CSV is rewritten
+        # atomically after every completed trial (see _BehavioralWriter), so an
+        # Esc or crash mid-trial simply leaves the file at the last completed
+        # trial — there is no open handle to close or partial row to lose.
+        for stage_trial_num, row in enumerate(trials, 1):
+            self.ctx.absolute_trial_num += 1
+            self._update_gui_status(output_name, stage_trial_num, len(trials))
+            self._run_verify_check()
             if self.ctx.eyetracker:
-                self.ctx.eyetracker.add_marker(len(trials), marker_code=3)  # end of block
-        finally:
-            output.close()
+                self.ctx.eyetracker.update_current_trial(self.ctx.absolute_trial_num)
+            result = self.run_single_trial(row, stage_trial_num)
+            writer.add_row(self._augment_row(result, output_name, stage_trial_num))
+            results.append(result)
+            self._mark(MARKERS['trial_end'])   # trial-boundary: close
+        # (No block-end marker: blocks are delimited by the `section` column of
+        # the behavioral CSV joined on the unique trial number — a stray marker
+        # here would just collide with the per-trial code space.)
 
         self._write_session_state(last_completed_step=self._step_label)
         logger.info("Block '%s' complete — %d trials", output_name, len(results))
@@ -158,7 +256,9 @@ class TrialBlock:
         attempt = 0
         while True:
             attempt += 1
-            logger.info("Practice attempt %d (need %d correct)", attempt, MIN_CORRECT_TO_PASS)
+            self._attempt = attempt   # recorded in the CSV so repeated practice
+                                      # passes stay distinguishable
+            logger.info("Practice attempt %d ...", ...)
             results = self.run(csv_path, output_name, step_label=step_label)
             num_correct = sum(1 for r in results if r.get(correct_key))
             logger.info("Attempt %d: %d / %d correct", attempt, num_correct, len(results))
@@ -423,19 +523,19 @@ class TrialBlock:
             for k, v in row.items()
         }
 
-    def _open_output(self, name):
-        """Open (create) the output CSV file and return the file handle."""
-        path = self.ctx.behavioral_dir / f"{name}_{self.ctx.subject_id}_{self.ctx.start_time_str}.csv"
-        logger.debug("Output file: %s", path)
-        return open(path, 'w', newline='')
-
-    def _write_row(self, output_file, result, write_header=False):
-        """Write one result dict to `output_file`, flushing immediately."""
-        writer = csv.DictWriter(output_file, fieldnames=result.keys())
-        if write_header:
-            writer.writeheader()
-        writer.writerow(result)
-        output_file.flush()   # data on disk even if the experiment crashes mid-block
+    def _augment_row(self, result, section, stage_trial_num):
+            """Prefix each row with columns that make the merged file navigable.
+            The original `result` returned to run() is untouched (median-RT and
+            pass-count logic read specific keys) — only the on-disk copy is augmented.
+            """
+            meta = {
+                'absolute_trial_num': self.ctx.absolute_trial_num,
+                'section':            section,
+                'step_label':         getattr(self, '_step_label', section),
+                'stage_trial_num':    stage_trial_num,
+                'attempt':            getattr(self, '_attempt', 1),
+            }
+            return {**meta, **result}
 
     def _state_file_path(self):
         """
