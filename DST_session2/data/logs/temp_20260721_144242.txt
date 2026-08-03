@@ -1,0 +1,170 @@
+================================================================
+Script started at: Tue Jul 21 14:42:42 PDT 2026
+Script path: ./run_experiment.bash
+Log file: /Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/data/logs/temp_20260721_144242.txt
+================================================================
+Current working Directory: /Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2
+[2026-07-21 14:42:42] Starting dependency checks
+
+
+================================================================
+Checking for dependencies
+----------------------------------------------------------------
+Checking for uv
+uv installed ✅
+[2026-07-21 14:42:42] uv version 0.11.23 detected ✅ (uv manages Python 3.11 automatically)
+================================================================
+
+================================================================
+[2026-07-21 14:42:42] Preparing uv environment in: /Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2
+================================================================
+
+================================================================
+[2026-07-21 14:42:42] Installing experiment dependencies (uv sync)
+----------------------------------------------------------------
+Resolved 297 packages in 28ms
+Checked 280 packages in 55ms
+================================================================
+
+[2026-07-21 14:42:42] Dependencies installed successfully
+================================================================
+
+================================================================
+[2026-07-21 14:42:42] Running Experiment with uv (Python 3.11, uv-managed)
+----------------------------------------------------------------
+2026-07-21 14:43:05.762 Python[11970:5540264] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+EYNA modules not available (dlopen(/Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)) — EYNA_MOCK=1, continuing with mocks
+DEBUG    [dst_main_experiment_s2] Faulthandler enabled
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] DST SESSION 2 — PSYCHOPY + EYNA EYETRACKER
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+[1/9] Collecting experiment information...
+DEBUG    [utils.general_utils] Data root: /Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/data
+DEBUG    [utils.general_utils] Calculated group ID: 1
+DEBUG    [utils.general_utils] Session info written to /Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/data/logs/session_info_87678_20260721_1443.txt
+INFO     [utils.general_utils] EYNA timing log: /Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/data/experiment/subject_87678_20260721_1443_timing.csv
+INFO     [utils.general_utils] Behavioral data: /Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/data/experiment/
+INFO     [dst_main_experiment_s2] Experimenter: jcn | Subject: 87678 | Group: 1
+INFO     [dst_main_experiment_s2] 
+[2/9] Setting up display windows...
+INFO     [utils.general_utils] Windows created — GUI: [3840 2160], Stimulus: [2880 1800]
+INFO     [dst_main_experiment_s2] 
+[3/9] Configuring timing system...
+INFO     [utils.general_utils] Timing configured — self-paced trials at 60Hz
+INFO     [dst_main_experiment_s2] 
+[4/9] Loading stimulus images...
+INFO     [dst_main_experiment_s2] 
+[5/9] Initializing calibration interface...
+INFO     [utils.eyna_utils] MockCalibrate created (EYNA_MOCK) — no calibration UI will be shown
+INFO     [dst_main_experiment_s2] 
+[6/9] Setting up eyetracker system...
+INFO     [utils.eyna_utils] EYNA_MOCK=1 — skipping calibration; behavioral-only session with mock eyetracker
+INFO     [dst_main_experiment_s2] SUCCESS: Behavioral-only mode
+INFO     [dst_main_experiment_s2] 
+[7/9] Validating experiment setup...
+INFO     [utils.eyna_utils] Behavioral validation passed — ready to run trials in behavioral mode
+INFO     [dst_main_experiment_s2] 
+[8/9] Running timing warm-up...
+INFO     [dst_main_experiment_s2] 
+[9/9] Behavioral-only mode — no eye tracking recording
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] PART A: Response Inhibition
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+STEP 10A1: Motion practice
+INFO     [dst_main_experiment_s2]   Running motion practice...
+INFO     [utils.trial_runner] Practice attempt 1 (need 4 correct)
+INFO     [utils.trial_runner] Starting block 'motion_practice' (6 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 1) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 2) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 3) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 4) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 5) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 6) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'motion_practice' complete — 6 trials
+INFO     [utils.trial_runner] Attempt 1: 6 / 6 correct
+INFO     [dst_main_experiment_s2]   Motion practice complete
+INFO     [dst_main_experiment_s2]   Running color practice...
+INFO     [utils.trial_runner] Practice attempt 1 (need 4 correct)
+INFO     [utils.trial_runner] Starting block 'color_practice' (6 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 7) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 8) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 9) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 10) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 11) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 12) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'color_practice' complete — 6 trials
+INFO     [utils.trial_runner] Attempt 1: 6 / 6 correct
+INFO     [dst_main_experiment_s2]   Color practice complete
+INFO     [dst_main_experiment_s2] 
+STEP 10A3: Baseline free choice
+INFO     [utils.trial_runner] Starting block 'baseline' (20 trials)
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 13) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 14) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 15) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 16) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 17) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 18) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 19) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 20) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 21) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 22) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 23) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 24) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 25) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 26) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 27) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 28) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 29) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 30) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 31) — skipping verify check for this trial
+WARNING  [utils.trial_runner] Eye tracking disabled mid-session (trial 32) — skipping verify check for this trial
+INFO     [utils.trial_runner] Block 'baseline' complete — 20 trials
+INFO     [utils.dst_trials] Median RT baseline (phase=baseline): 0.529 s
+INFO     [dst_main_experiment_s2]   Complete
+INFO     [dst_main_experiment_s2] 
+============================================================
+INFO     [dst_main_experiment_s2] TRAINING PHASE
+INFO     [dst_main_experiment_s2] ============================================================
+INFO     [dst_main_experiment_s2] 
+STEP 11a: Reward Training
+WARNING  [utils.general_utils] Escape pressed during instructions — exiting
+Warning: Could not import protected modules: dlopen(/Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so, 0x0002): tried: '/Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (no such file), '/Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/config/.venv/lib/python3.11/site-packages/eyna/eyna_core/template_matcher.so' (slice is not valid mach-o file)
+39.2524 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+39.3147 	WARNING 	Font Manager failed to load file /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc
+63.6029 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+63.6046 	WARNING 	User requested fullscreen with size [1920 1080], but screen is actually [1440, 900]. Using actual size
+64.9141 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+64.9340 	WARNING 	t of last frame was 1331.25ms (=1/0)
+65.4443 	WARNING 	t of last frame was 520.07ms (=1/1)
+65.4495 	WARNING 	t of last frame was 515.54ms (=1/1)
+67.1391 	WARNING 	t of last frame was 1689.57ms (=1/0)
+67.2617 	WARNING 	t of last frame was 1817.39ms (=1/0)
+67.2658 	WARNING 	t of last frame was 126.75ms (=1/7)
+68.6777 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+68.6822 	WARNING 	t of last frame was 1420.52ms (=1/0)
+69.1424 	WARNING 	t of last frame was 180.17ms (=1/5)
+70.7142 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+WARNING  [dst_main_experiment_s2] Shutdown requested: 0
+INFO     [dst_main_experiment_s2] 
+CLEANING UP...
+INFO     [utils.general_utils] Starting cleanup...
+INFO     [utils.general_utils] Closing eyetracker...
+INFO     [utils.general_utils] Closing windows and files...
+INFO     [utils.general_utils] Cleanup complete.
+INFO     [utils.general_utils] Quit requested — exiting
+[2026-07-21 14:46:34] Experiment completed successfully ✅
+================================================================
+
+[2026-07-21 14:46:34] Script completed successfully at: Tue Jul 21 14:46:34 PDT 2026
+==========================================
+Full log saved to: /Users/jesseniebaum/Documents/GitHub/effort_reinforcement_RoSE/DST_session2/data/logs/temp_20260721_144242.txt
+==========================================

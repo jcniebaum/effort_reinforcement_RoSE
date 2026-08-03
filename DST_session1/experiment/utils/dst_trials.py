@@ -34,7 +34,7 @@ import random
 import logging
 from psychopy import visual, core, event
 
-from .trial_runner import TrialBlock
+from .trial_runner import TrialBlock, MARKERS
 from .dst_config import get_color, get_direction, calculate_median_correct_response_time
 from . import general_utils
 from .display_utils import (
@@ -241,6 +241,8 @@ class PracticeInhibitionBlock(TrialBlock):
         task_img.draw()
         draw_key_reminders()
         win.flip()
+        self._mark(MARKERS['trial_onset'])   # trial-boundary: open
+        self._mark(MARKERS['cue'])
         core.wait(TASK_CUE_SECS)
 
         # Dot stimuli
@@ -249,8 +251,7 @@ class PracticeInhibitionBlock(TrialBlock):
         dot_bg = _make_dot_background(win)
 
         onset_time = win.flip()   # blank flip — timestamp used for EYNA sync
-        if self.ctx.eyetracker:
-            self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=1)
+        self._mark(MARKERS['stimulus'])
 
         def _draw():
             draw_key_reminders()
@@ -260,13 +261,13 @@ class PracticeInhibitionBlock(TrialBlock):
         response, response_time = _response_loop(win, _draw, self.ctx.debug, correct_answer)
         correct = (response == correct_answer)
 
-        if self.ctx.eyetracker:
-            self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=2)
+        self._mark(MARKERS['response'])
 
         # Feedback
         draw_key_reminders()
         _show_dot_feedback(win, correct)
         win.flip()
+        self._mark(MARKERS['feedback'])
         core.wait(FEEDBACK_SECS)
 
         _write_eyna(self.ctx, stage_trial_num, 'practice', trial_type,
@@ -387,14 +388,19 @@ class InhibitionTrialBlock(TrialBlock):
             self._choice_reminders()
         event.clearEvents()
         win.flip()
+        self._mark(MARKERS['trial_onset'])      # trial-boundary: open
+        self._mark(MARKERS['choice_options'])
 
         # 2. Choice loop (self._is_valid_choice filters keys; override in ForcedChoiceBlock)
         chosen_side, chosen_task_type, ship_response, choice_time = \
             self._run_choice_loop(left_ship, right_ship,
                                   reminders_fn=self._choice_reminders,
                                   extra_stim=background)
+        self._mark(MARKERS['selection'])        # highlight drawn on the chosen ship
 
-        # 3. Post-choice timing + fixation (block-specific timing preserved)
+        # 3. Post-choice timing + fixation (block-specific timing preserved).
+        # The 'fixation' marker is emitted inside _post_choice_timing at the
+        # fixation flip itself, so it lands on fixation ONSET not offset.
         jitter = self._post_choice_timing(win)
 
         # 4. Dot-task + EYNA markers
@@ -403,8 +409,7 @@ class InhibitionTrialBlock(TrialBlock):
         dots1, dots2 = _make_dots_from_row(win, row)
         dot_bg = _make_dot_background(win)
         onset_time = win.flip()   # blank onset flip — timestamp for EYNA sync
-        if self.ctx.eyetracker:
-            self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=1)
+        self._mark(MARKERS['stimulus'])
         def _draw():
             draw_key_reminders()
             dot_bg.draw()
@@ -412,8 +417,7 @@ class InhibitionTrialBlock(TrialBlock):
             dots2.draw()
         response, response_time = _response_loop(win, _draw, self.ctx.debug, correct_answer)
         correct = (response == correct_answer)
-        if self.ctx.eyetracker:
-            self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=2)
+        self._mark(MARKERS['response'])
         _write_eyna(self.ctx, stage_trial_num, self._phase_label, chosen_task_type,
                     onset_time, response_time, response, correct)
 
@@ -506,6 +510,7 @@ class ForcedChoiceBlock(InhibitionTrialBlock):
             # Jitter A: post-highlight wait (random draw, value not stored/recorded)
             core.wait(random.uniform(FIXATION_JITTER_MIN, FIXATION_JITTER_MAX))
         _show_fixation(win, draw_key_reminders)
+        self._mark(MARKERS['fixation'])
         # Jitter B: independent random draw, stored and recorded in CSV
         jitter = random.uniform(FIXATION_JITTER_MIN, FIXATION_JITTER_MAX)
         core.wait(jitter)
@@ -725,6 +730,7 @@ class TrainingBlock(InhibitionTrialBlock):
         reward_img.draw()
         reward_text.draw()
         win.flip()
+        self._mark(MARKERS['reward'])
         core.wait(REWARD_DISPLAY_SECS)
         return {
             'reward_amount':       reward_amount,
@@ -776,13 +782,14 @@ class SwitchPracticeBlock(TrialBlock):
         # visual.TextStim(win, text='+', color=[1, 1, 1], height=75, pos=(0, 0)).draw()
         draw_key_reminders_switch()
         win.flip()
+        self._mark(MARKERS['trial_onset'])   # trial-boundary: open
+        self._mark(MARKERS['fixation'])
         jitter = random.uniform(FIXATION_JITTER_MIN, FIXATION_JITTER_MAX)
         core.wait(jitter)
 
         # Response loop
         onset_time = win.flip()   # blank onset flip — timestamp for EYNA sync
-        if self.ctx.eyetracker:
-            self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=1)
+        self._mark(MARKERS['stimulus'])
 
         def _draw():
             draw_key_reminders_switch()
@@ -790,8 +797,7 @@ class SwitchPracticeBlock(TrialBlock):
         response, response_time = _response_loop(win, _draw, self.ctx.debug, correct_answer)
         correct = (response == correct_answer)
 
-        if self.ctx.eyetracker:
-            self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=2)
+        self._mark(MARKERS['response'])
         _write_eyna(self.ctx, stage_trial_num, 'switch_practice', row['rule_type'],
                     onset_time, response_time, response, correct)
 
@@ -805,6 +811,7 @@ class SwitchPracticeBlock(TrialBlock):
         ).draw()
         draw_key_reminders_switch()
         win.flip()
+        self._mark(MARKERS['feedback'])
         core.wait(FEEDBACK_SECS)
 
         return {
@@ -910,7 +917,11 @@ class SwitchTrialBlock(TrialBlock):
         right_task = visual.ImageStim(win, image=cfg.right_image_cue,
                                       pos=SWITCH_SHIP_RIGHT_POS, size=SWITCH_ITEM_SIZE)
 
-        # Pre-stimulus display + task selection (block-specific)
+        # Pre-stimulus display + task selection (block-specific).
+        # trial_onset is marked here, just before _pick_task's first flip
+        # (mark-then-flip); choice_options / selection are marked inside
+        # _pick_task at their own flips.
+        self._mark(MARKERS['trial_onset'])   # trial-boundary: open
         chosen_task_type, chosen_task_pos, ship_response, choice_time, jitter = \
             self._pick_task(win, left_task, right_task)
 
@@ -926,15 +937,13 @@ class SwitchTrialBlock(TrialBlock):
 
         # Response + EYNA markers
         onset_time = win.flip()   # blank onset flip — timestamp for EYNA sync
-        if self.ctx.eyetracker:
-            self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=1)
+        self._mark(MARKERS['stimulus'])
         def _draw():
             draw_key_reminders_switch()
             trial_stim.draw()
         response, response_time = _response_loop(win, _draw, self.ctx.debug, correct_answer)
         correct = (response == correct_answer)
-        if self.ctx.eyetracker:
-            self.ctx.eyetracker.add_marker(stage_trial_num, marker_code=2)
+        self._mark(MARKERS['response'])
         _write_eyna(self.ctx, stage_trial_num, self._phase_label, chosen_task_type,
                     onset_time, response_time, response, correct)
 
@@ -944,6 +953,7 @@ class SwitchTrialBlock(TrialBlock):
                         pos=chosen_task_pos, height=200/1080).draw()
         draw_key_reminders_switch()
         win.flip()
+        self._mark(MARKERS['feedback'])
         core.wait(FEEDBACK_SECS)
 
         return self._build_result(cfg, row, chosen_task_type, ship_response, choice_time,
@@ -991,6 +1001,7 @@ class AutoSwitchBlock(SwitchTrialBlock):
         right_task.draw()
         draw_key_reminders_switch()
         win.flip()
+        self._mark(MARKERS['choice_options'])   # both task icons shown (auto-selected next)
         jitter = random.uniform(FIXATION_JITTER_MIN, FIXATION_JITTER_MAX)
         core.wait(jitter)
 
@@ -1007,6 +1018,7 @@ class AutoSwitchBlock(SwitchTrialBlock):
         draw_key_reminders_switch()
         highlight.draw()
         win.flip()
+        self._mark(MARKERS['selection'])   # auto-selection highlight shown
         core.wait(jitter)   # second wait — same jitter duration (preserved; see devlog)
 
         return chosen_type, chosen_pos, None, None, jitter
@@ -1026,7 +1038,7 @@ class AutoSwitchBlock(SwitchTrialBlock):
 
 
 # ------------------------------------------------------------------ #
-# FreeSwitchBlock                                                      #
+# FreeSwitchBlock                                                    #
 # ------------------------------------------------------------------ #
 
 class FreeSwitchBlock(SwitchTrialBlock):
@@ -1061,11 +1073,13 @@ class FreeSwitchBlock(SwitchTrialBlock):
         draw_key_reminders_switch()
         event.clearEvents()
         win.flip()
+        self._mark(MARKERS['choice_options'])   # task icons shown, awaiting choice
 
         # Choice loop (uses self._run_choice_loop from TrialBlock)
         chosen_side, chosen_task_type, ship_response, choice_time = \
             self._run_choice_loop(left_task, right_task,
                                   reminders_fn=draw_key_reminders_switch)
+        self._mark(MARKERS['selection'])   # highlight drawn on the chosen task
 
         chosen_task_pos = SWITCH_SHIP_LEFT_POS if chosen_side == 'left' else SWITCH_SHIP_RIGHT_POS
 
