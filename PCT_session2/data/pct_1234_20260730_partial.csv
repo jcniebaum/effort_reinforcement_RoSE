@@ -1,0 +1,5 @@
+participant_id,date,puzzle_index,end_reason,duration,click_order,placement_order,time_to_first_click,time_to_first_placement,slot_0,slot_1,slot_2,slot_3,slot_4,slot_5,slot_6,slot_7,slot_8,slot_0_ori,slot_1_ori,slot_2_ori,slot_3_ori,slot_4_ori,slot_5_ori,slot_6_ori,slot_7_ori,slot_8_ori,slot_0_key,slot_1_key,slot_2_key,slot_3_key,slot_4_key,slot_5_key,slot_6_key,slot_7_key,slot_8_key
+1234,2026-07-30,0,complete,41.92004891601391,"[2, 0, 5, 3, 4, 9, 8, 1, 7]","[2, 0, 5, 5, 0, 3, 2, 4, 9, 8, 1, 7]",5.866745416016784,6.799770833051298,0.0,3.0,2.0,1.0,4.0,7.0,5.0,8.0,9.0,0.0,0.0,270.0,0.0,0.0,0.0,270.0,90.0,0.0,green_square,white_square,green_bottom_left,green_bottom_right,green_square,green_square,green_top_right,green_top_right,green_square
+1234,2026-07-30,1,timeout,45.02124462497886,[],[],,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1234,2026-07-30,2,skip,1.1046902920352295,[],[],1.1046562920091674,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1234,2026-07-30,3,quit,1.4495624999981374,[],[],,,,,,,,,,,,,,,,,,,,,,,,,,,,,

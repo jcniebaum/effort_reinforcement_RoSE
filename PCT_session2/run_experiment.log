@@ -1,0 +1,70 @@
+=== launch Thu Jul 30 21:35:08 PDT 2026 ===
+2026-07-30 21:35:11.338 Python[54401:8078764] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+pygame 2.6.1 (SDL 2.28.4, Python 3.11.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Traceback (most recent call last):
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 905, in <module>
+    game.run_instructions()
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 351, in run_instructions
+    puzzle_image = visual.ImageStim(self.win, image="puzzles/demo_puzzle.png", pos=(0, 0), size=(300, 300))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/psychopy_compat.py", line 302, in __init__
+    self._base = _load_image(image, size) if image else None
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/psychopy_compat.py", line 135, in _load_image
+    img = pygame.image.load(path)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: No file 'puzzles/demo_puzzle.png' found in working directory '/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/stimuli'.
+=== launch Thu Jul 30 21:46:19 PDT 2026 ===
+2026-07-30 21:46:21.317 Python[54511:8087827] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+pygame 2.6.1 (SDL 2.28.4, Python 3.11.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Traceback (most recent call last):
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 906, in <module>
+    game.run()
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 693, in run
+    self.load_puzzle()
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 159, in load_puzzle
+    stim = visual.ImageStim(self.win, image=path, pos=(x, y), size=self.piece_size, ori=0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/psychopy_compat.py", line 302, in __init__
+    self._base = _load_image(image, size) if image else None
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/psychopy_compat.py", line 135, in _load_image
+    img = pygame.image.load(path)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: No file 'puzzles/green_square.png' found in working directory '/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/stimuli'.
+=== launch Thu Jul 30 22:37:34 PDT 2026 ===
+2026-07-30 22:37:37.324 Python[54832:8119485] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+pygame 2.6.1 (SDL 2.28.4, Python 3.11.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Traceback (most recent call last):
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 948, in <module>
+    game.run()
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 797, in run
+    self.next_puzzle()
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 918, in next_puzzle
+    self.load_puzzle()
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/pct_session_2.py", line 161, in load_puzzle
+    self.solution = visual.ImageStim(self.win, image=data['solution_path'],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/psychopy_compat.py", line 376, in __init__
+    self._base = _load_image(image, size) if image else None
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/psychopy_compat.py", line 204, in _load_image
+    img = pygame.image.load(_resolve_image_path(path))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: No file 'puzzles/p_6solution.png' found in working directory '/Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/experiment/stimuli'.
+=== launch Thu Jul 30 22:42:39 PDT 2026 ===
+2026-07-30 22:42:41.632 Python[54919:8125050] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+pygame 2.6.1 (SDL 2.28.4, Python 3.11.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+=== launch Thu Jul 30 23:00:24 PDT 2026 ===
+2026-07-30 23:00:26.831 Python[55052:8136170] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+pygame 2.6.1 (SDL 2.28.4, Python 3.11.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Quit early. Partial data saved to: /Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_session2/data/pct_1234_20260730_partial.csv
+=== launch Thu Jul 30 23:57:22 PDT 2026 ===
+2026-07-30 23:57:25.464 Python[55842:8184096] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+pygame 2.6.1 (SDL 2.28.4, Python 3.11.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
