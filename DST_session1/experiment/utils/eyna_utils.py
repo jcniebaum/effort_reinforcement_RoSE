@@ -88,6 +88,21 @@ def setup_eyetracking_system(exp_info, win_gui, win_stim, global_clock, base_dir
 
     verify_check = VerifyCheck(win_stim, exp_info, target, verify_positions, eyetracker)
 
+    # Disable EYNA's automatic mid-run recalibration. The between-trial verify-check
+    # normally drops into the calibration GUI when gaze error exceeds
+    # error_threshold (config.json default 1.5°). We raise the threshold so high it
+    # can never trip, which keeps the verify-check's fixation-cross display but
+    # removes the auto-recalibration. Calibration now happens ONLY at the explicit
+    # run_section_calibration() points in experiment.py.
+    # NOTE: if a live test still recalibrates, set verify_check error_threshold in
+    # /opt/eyna/conf/config.json instead (system-wide fallback).
+    try:
+        verify_check.error_threshold = 999.0   # degrees; unreachable drift
+        logger.info("Auto-recalibration disabled (verify-check error_threshold set to 999°)")
+    except Exception as e:
+        logger.warning("Could not raise verify_check.error_threshold (%s) — "
+                       "auto-recalibration may still fire; adjust config.json instead", e)
+
     import time
     time.sleep(0.1)
     win_stim.flip()

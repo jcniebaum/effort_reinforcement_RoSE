@@ -258,6 +258,9 @@ try:
     logger.info("\nSTEP 10A2b: Inhibition forced order — first task")
     if ctx.should_run("10a2b"):
         instruct_1(inhibition_config, image_paths)
+        # Calibrate at the start of the first forced-choice inhibition set.
+        instruct.show_pre_calibration_prompt(ctx)
+        run_section_calibration(ctx)
         ForcedChoiceBlock(ctx, trial_1, inhibition_config).run(
             list_prefix + "forced_selection.csv", f"{trial_1}_forcedChoice",
             step_label=f"10A2b - forced {trial_1}")
@@ -295,8 +298,6 @@ try:
     logger.info("\nSTEP 10B0: Task Switching mission intro")
     if ctx.should_run("10b0"):
         instruct.show_TS_mission_intro(switch_config, image_paths)
-        instruct.show_pre_calibration_prompt(ctx)
-        run_section_calibration(ctx)
         logger.info("  Complete")
     else:
         logger.info("  Stage skipped")
