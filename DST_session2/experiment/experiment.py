@@ -199,6 +199,8 @@ try:
     logger.info("\nSTEP 10A3: Baseline free choice")
     if ctx.should_run("10a3"):
         instruct.show_s2_baseline_free_choice_instructions(inhibition_config, image_paths)
+        instruct.show_pre_calibration_prompt(ctx)
+        run_section_calibration(ctx)
         FreeChoiceBlock(ctx, inhibition_config, 'baseline').run(
             list_prefix + "baseline_two.csv", "baseline",
             step_label="10A3 - baseline free choice")
@@ -257,8 +259,6 @@ try:
     logger.info("\nSTEP 10B0: Switch-task mission intro")
     if ctx.should_run("10b0"):
         instruct.show_s2_switch_intro(switch_config, image_paths)
-        instruct.show_pre_calibration_prompt(ctx)
-        run_section_calibration(ctx)
         logger.info("  Complete")
     else:
         logger.info("  Stage skipped")
