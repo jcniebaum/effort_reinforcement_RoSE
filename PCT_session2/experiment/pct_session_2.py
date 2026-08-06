@@ -203,7 +203,39 @@ class PuzzleGame:
         self.win.flip()
         core.wait(3.0)
 
+    def draw_space_prompt(self):
+        """Draw the standard 'press spacebar' reminder near the bottom of the screen.
+
+        Call this after a screen's content has been drawn but before flipping, so
+        the reminder sits on top. Kept bottom-centre so it clears the task
+        buttons, which sit in the bottom-right.
+        """
+        visual.TextStim(
+            self.win,
+            text="Press SPACEBAR to continue",
+            pos=(0, -475),
+            height=30,
+            color='black',
+            bold=True
+        ).draw()
+
+    def await_space(self, delay=1.0):
+        """Show the already-drawn screen with the spacebar reminder, then wait.
+
+        Replaces the repeated flip / wait / clearEvents / waitKeys pattern on the
+        static instruction screens, adding the reminder to every one of them.
+        """
+        self.draw_space_prompt()
+        self.win.flip()
+        core.wait(delay)
+        event.clearEvents()
+        event.waitKeys(keyList=['space'])
+
     def run_instructions(self):
+        # Mirror instruction TEXT onto the experimenter monitor for this phase
+        # (the shim only mirrors text, never puzzles/images). Turned off again at
+        # the end so nothing from the trials is shown on the experimenter screen.
+        self.win.mirror_text = True
 
         def run_rotation_tutorial():
             event.clearEvents()
@@ -362,10 +394,7 @@ class PuzzleGame:
                                pos=(0, 0), height=40, color='black', bold=True)
         box.draw()
         text.draw()
-        self.win.flip()
-        core.wait(1.0)
-        event.clearEvents()
-        event.waitKeys(keyList=['space'])
+        self.await_space()
 
         # Screen 2: Puzzle image
         self.win.flip()
@@ -377,10 +406,7 @@ class PuzzleGame:
         box.draw()
         text.draw()
         puzzle_image.draw()
-        self.win.flip()
-        core.wait(1.0)
-        event.clearEvents()
-        event.waitKeys(keyList=['space'])
+        self.await_space()
 
         # Screen 3: Puzzle pieces
         box = visual.Rect(self.win, width=1400, height=120, pos=(0, 300),
@@ -404,10 +430,7 @@ class PuzzleGame:
         text.draw()
         for stim in piece_stims:
             stim.draw()
-        self.win.flip()
-        core.wait(1.0)
-        event.clearEvents()
-        event.waitKeys(keyList=['space'])
+        self.await_space()
 
         # Screen 4: Drag Tutorial
         run_drag_tutorial()
@@ -429,10 +452,7 @@ class PuzzleGame:
         )
         box.draw()
         text.draw()
-        self.win.flip()
-        core.wait(1.0)
-        event.clearEvents()
-        event.waitKeys(keyList=['space'])
+        self.await_space()
 
         # Screen 7: Practice must solve correctly to continue (with normalization)
         # 1) define practice pieces (10 total, duplicates allowed)
@@ -660,10 +680,7 @@ class PuzzleGame:
             color='black'
         ).draw()
 
-        self.win.flip()
-        core.wait(1.0)
-        event.clearEvents()
-        event.waitKeys(keyList=['space'])
+        self.await_space()
 
         # Screen 9: Skip & Complete buttons introduction (with center-to-buttons arrow)
         box = visual.Rect(self.win, width=1400, height=350, pos=(0, 200),
@@ -689,10 +706,7 @@ class PuzzleGame:
         self.complete_text.draw()
         self.skip_button.draw()
         self.skip_text.draw()
-        self.win.flip()
-        core.wait(1.0)
-        event.clearEvents()
-        event.waitKeys(keyList=['space'])
+        self.await_space()
 
         # Screen 10: Ready to begin puzzles
         box = visual.Rect(self.win, width=1000, height=120, pos=(0, 0),
@@ -708,12 +722,12 @@ class PuzzleGame:
         )
         box.draw()
         text.draw()
-        self.win.flip()
-        core.wait(1.0)
-        event.clearEvents()
-        event.waitKeys(keyList=['space'])
+        self.await_space()
 
     def run(self):
+        # Instructions are done: stop mirroring text to the experimenter screen,
+        # so the puzzles themselves are shown only on the participant monitor.
+        self.win.mirror_text = False
 
         self.load_puzzle()
         while True:

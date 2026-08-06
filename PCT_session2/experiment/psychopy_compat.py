@@ -50,6 +50,34 @@ except Exception:  # pragma: no cover
     _tk = None
 
 
+# ===========================================================================
+# DUAL-MONITOR CONFIGURATION  (edit for your rig)
+# ===========================================================================
+# The tower runs in EXTENDED mode (two separate desktops), the same as DST, and
+# nothing about the OS display settings is changed. The task uses TWO independent
+# windows — one per monitor — which is how DST does it and which works on both
+# macOS and Linux (a single window cannot span two displays on macOS):
+#   * the participant monitor shows the full task;
+#   * the experimenter monitor shows the instruction TEXT only (no puzzles).
+#
+# ---- Participant window (TOP PRIORITY: the task is shown here) ----
+# Which display index the participant monitor is. A fullscreen window is pinned
+# to it. If the task opens on the WRONG monitor, change this (try 0, 1, 2, ...).
+PARTICIPANT_DISPLAY_INDEX = 1
+
+# ---- Experimenter window (instruction text mirror) ----
+# Set False to run participant-only (guaranteed-participant-display fallback; use
+# this if the experimenter window ever causes trouble — the task still runs).
+SHOW_EXPERIMENTER_INSTRUCTIONS = True
+
+# Which display index the experimenter monitor is, its resolution, and (optional)
+# an explicit top-left position on that monitor. Leave POS = None to auto-place.
+EXPERIMENTER_DISPLAY_INDEX = 0
+EXPERIMENTER_WINDOW_SIZE   = (1920, 1080)
+EXPERIMENTER_WINDOW_POS    = None
+# ===========================================================================
+
+
 # ---------------------------------------------------------------------------
 # Colour handling
 # ---------------------------------------------------------------------------
@@ -225,24 +253,74 @@ class _Window:
         if not pygame.font.get_init():
             pygame.font.init()
 
+        # Logical design size; all drawing and coordinate math use this space.
         self.width, self.height = int(size[0]), int(size[1])
         self.units = units
         self._bg = _color(color) or (128, 128, 128)
 
-        # SCALED keeps the logical drawing surface at the requested size
-        # (e.g. 1900x1080) and lets pygame scale it to fit the physical display,
-        # letterboxing to preserve aspect and translating mouse coordinates back
-        # into logical space automatically. This means every position the task
-        # computes against its window size stays correct on any monitor.
-        flags = (pygame.FULLSCREEN | pygame.SCALED) if fullscr else 0
-        self.screen = pygame.display.set_mode((self.width, self.height), flags)
-        pygame.display.set_caption("Puzzle Game")
-
-        # Off-screen back buffer that .draw() calls paint onto; .flip() shows it.
+        # Participant frame (everything draws here).
         self.back = pygame.Surface((self.width, self.height))
         self.back.fill(self._bg)
 
+        # Experimenter frame — the task mirrors instruction TEXT here (see
+        # _TextStim.draw); puzzles/images never touch it.
+        self.exp_back = pygame.Surface((self.width, self.height))
+        self.exp_back.fill(self._bg)
+        self.mirror_text = False   # task toggles on during instructions
+
+        # --- Participant window: fullscreen on the chosen display (TOP PRIORITY)
+        flags = (pygame.FULLSCREEN | pygame.SCALED) if fullscr else 0
+        display = PARTICIPANT_DISPLAY_INDEX
+        try:
+            if display >= pygame.display.get_num_displays():
+                display = 0
+        except Exception:
+            display = 0
+        try:
+            self.screen = pygame.display.set_mode(
+                (self.width, self.height), flags, display=display)
+        except TypeError:
+            # Very old pygame without the display= kwarg.
+            self.screen = pygame.display.set_mode((self.width, self.height), flags)
+        pygame.display.set_caption("Puzzle Game")
+
+        # --- Experimenter window: independent 2nd window, fully guarded so any
+        #     failure leaves the participant window untouched.
+        self.exp_active = False
+        self._exp_win = None
+        self._exp_renderer = None
+        self._Texture = None
+        if SHOW_EXPERIMENTER_INSTRUCTIONS:
+            self._setup_experimenter_window()
+
         _active_window = self
+
+    def _auto_display_origin(self, idx):
+        """Best-effort top-left of a display, assuming left-to-right index order."""
+        try:
+            sizes = pygame.display.get_desktop_sizes()
+            x = sum(sizes[i][0] for i in range(min(idx, len(sizes))))
+            return (x, 0)
+        except Exception:
+            return (0, 0)
+
+    def _setup_experimenter_window(self):
+        """Create the experimenter text window. On ANY problem, disable quietly."""
+        try:
+            from pygame._sdl2.video import Window as _SDLWindow, Renderer, Texture
+            pos = EXPERIMENTER_WINDOW_POS
+            if pos is None:
+                pos = self._auto_display_origin(EXPERIMENTER_DISPLAY_INDEX)
+            self._exp_win = _SDLWindow(
+                title="Experimenter", size=EXPERIMENTER_WINDOW_SIZE,
+                position=pos, borderless=True)
+            self._exp_renderer = Renderer(self._exp_win)
+            self._Texture = Texture
+            self.exp_active = True
+        except Exception:
+            self.exp_active = False
+            self._exp_win = None
+            self._exp_renderer = None
 
     # --- PsychoPy exposes window background as a settable .color -----------
     @property
@@ -254,21 +332,35 @@ class _Window:
         self._bg = _color(value) or (128, 128, 128)
 
     def _to_screen(self, pos):
-        """PsychoPy-pix (centre origin, +y up) -> pygame (top-left, +y down)."""
+        """PsychoPy-pix (centre origin, +y up) -> logical top-left (+y down)."""
         x, y = pos
         return (int(round(self.width / 2 + x)),
                 int(round(self.height / 2 - y)))
 
     def clearBuffer(self):
         self.back.fill(self._bg)
+        if self.exp_active:
+            self.exp_back.fill(self._bg)
+
+    def _present_experimenter(self):
+        try:
+            tex = self._Texture.from_surface(self._exp_renderer, self.exp_back)
+            self._exp_renderer.clear()
+            tex.draw()
+            self._exp_renderer.present()
+        except Exception:
+            # Presenting failed mid-run: drop the experimenter window, keep going.
+            self.exp_active = False
 
     def flip(self):
         self.screen.blit(self.back, (0, 0))
         pygame.display.flip()
+        if self.exp_active:
+            self._present_experimenter()
         _pump()
-        # After showing, wipe the back buffer to the background colour so the
-        # next frame's draws start clean -- matches PsychoPy's flip semantics.
         self.back.fill(self._bg)
+        if self.exp_active:
+            self.exp_back.fill(self._bg)
 
     def close(self):
         # Real teardown happens in core.quit(); nothing required here.
@@ -363,6 +455,9 @@ class _TextStim:
         cx, cy = self.win._to_screen(self.pos)
         rect = block.get_rect(center=(cx, cy))
         self.win.back.blit(block, rect)
+        # Mirror TEXT (only) onto the experimenter window while enabled.
+        if getattr(self.win, "exp_active", False) and getattr(self.win, "mirror_text", False):
+            self.win.exp_back.blit(block, rect)
 
 
 class _ImageStim:
@@ -478,6 +573,8 @@ class _Mouse:
         _pump()
         sx, sy = pygame.mouse.get_pos()
         w = self.win or _active_window
+        # The participant window is a SCALED fullscreen window, so pygame reports
+        # mouse position already in the task's logical space.
         return (sx - w.width / 2, w.height / 2 - sy)
 
 

@@ -68,3 +68,7 @@ Quit early. Partial data saved to: /Users/jesseniebaum/Desktop/RoSE_CURRENT/PCT_
 2026-07-30 23:57:25.464 Python[55842:8184096] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
 pygame 2.6.1 (SDL 2.28.4, Python 3.11.0)
 Hello from the pygame community. https://www.pygame.org/contribute.html
+=== launch Wed Aug  5 22:12:26 PDT 2026 ===
+2026-08-05 22:12:28.776 Python[48716:12856876] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/gl/x2s553596sbd366c1nc08wqw0000gn/T/org.python.python.savedState
+pygame 2.6.1 (SDL 2.28.4, Python 3.11.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
