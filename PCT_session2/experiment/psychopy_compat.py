@@ -53,38 +53,26 @@ except Exception:  # pragma: no cover
 # ===========================================================================
 # DUAL-MONITOR CONFIGURATION  (edit for your rig)
 # ===========================================================================
-# The tower runs in EXTENDED mode (two separate desktops), the same as DST, and
-# nothing about the OS display settings is changed. The task uses TWO independent
-# windows — one per monitor — which is how DST does it and which works on both
-# macOS and Linux (a single window cannot span two displays on macOS):
-#   * the participant monitor shows the full task;
-#   * the experimenter monitor shows the instruction TEXT only (no puzzles).
+# This window manager refuses to reposition separate windows, so the task uses
+# ONE window stretched across BOTH monitors. The task is drawn on the
+# participant region and the instruction TEXT (only) on the experimenter region.
+# A full-desktop-sized window has nowhere to be "smart-placed" except (0, 0), so
+# it lands covering both monitors without the WM interfering. No OS/display
+# changes are made, so DST is untouched.
 #
-# ---- Participant window (TOP PRIORITY: the task is shown here) ----
-# Which display index the participant monitor is. A fullscreen window is pinned
-# to it. If the task opens on the WRONG monitor, change this (try 0, 1, 2, ...).
+# Regions are (x, y, w, h) in the full virtual-desktop pixel space, read from
+# `xrandr --query`. Your two monitors are:
+#     HDMI-1  1920x1080+0+0     -> (0, 0, 1920, 1080)      (left)
+#     HDMI-0  1920x1080+1920+0  -> (1920, 0, 1920, 1080)   (right, primary)
+# PARTICIPANT_REGION is the monitor the participant uses (the task shows there).
+# If the task appears on the WRONG monitor, swap the two region values below.
+DUAL_MONITOR = True
+EXPERIMENTER_REGION = (1920, 0, 1920, 1080)
+PARTICIPANT_REGION = (0, 0, 1920, 1080)
+
+# Fallback: set DUAL_MONITOR = False to run a single fullscreen window on this
+# display only (the known-good participant-only mode, no experimenter view).
 PARTICIPANT_DISPLAY_INDEX = 1
-
-# ---- Experimenter window (instruction text mirror) ----
-# Set False to run participant-only (guaranteed-participant-display fallback; use
-# this if the experimenter window ever causes trouble — the task still runs).
-SHOW_EXPERIMENTER_INSTRUCTIONS = True
-
-# Which display index the experimenter monitor is, its resolution, and the
-# explicit top-left position it is MOVED to after creation.
-#
-# IMPORTANT: EXPERIMENTER_WINDOW_POS must be an explicit (x, y) for the window to
-# be placed reliably — the code moves the window there AFTER creating it, which
-# window managers honor even when they ignore the position at creation time. Use
-# the monitor offsets from `xrandr --query`. Your two monitors are:
-#     HDMI-1  1920x1080+0+0        -> offset (0, 0)      (left)
-#     HDMI-0  1920x1080+1920+0     -> offset (1920, 0)   (right, primary)
-# Set this to the offset of the EXPERIMENTER monitor (the one the task is NOT on).
-# If the experimenter window lands on the participant monitor, switch to the
-# other offset.
-EXPERIMENTER_DISPLAY_INDEX = 0
-EXPERIMENTER_WINDOW_SIZE   = (1920, 1080)
-EXPERIMENTER_WINDOW_POS    = (0, 0)
 # ===========================================================================
 
 
@@ -273,12 +261,39 @@ class _Window:
         self.back.fill(self._bg)
 
         # Experimenter frame — the task mirrors instruction TEXT here (see
-        # _TextStim.draw); puzzles/images never touch it.
+        # _TextStim.draw); puzzles/images never touch it. Only used in dual mode.
         self.exp_back = pygame.Surface((self.width, self.height))
         self.exp_back.fill(self._bg)
         self.mirror_text = False   # task toggles on during instructions
 
-        # --- Participant window: fullscreen on the chosen display (TOP PRIORITY)
+        self.dual = bool(DUAL_MONITOR)
+        if self.dual:
+            self._setup_spanning_window()
+        else:
+            self._setup_single_window(fullscr)
+
+        pygame.display.set_caption("Puzzle Game")
+        _active_window = self
+
+    def _setup_spanning_window(self):
+        """One borderless window covering the whole virtual desktop.
+
+        A window the size of the entire desktop only fits at (0, 0), so the
+        window manager can't push it onto one monitor — it covers both. The task
+        is drawn into the participant region and instruction text into the
+        experimenter region.
+        """
+        px, py, pw, ph = PARTICIPANT_REGION
+        ex, ey, ew, eh = EXPERIMENTER_REGION
+        self._part_rect = pygame.Rect(px, py, pw, ph)
+        self._exp_rect = pygame.Rect(ex, ey, ew, eh)
+        vw = max(px + pw, ex + ew)
+        vh = max(py + ph, ey + eh)
+        os.environ["SDL_VIDEO_WINDOW_POS"] = "0,0"
+        self.screen = pygame.display.set_mode((vw, vh), pygame.NOFRAME)
+
+    def _setup_single_window(self, fullscr):
+        """Fallback: a single fullscreen window on the participant display."""
         flags = (pygame.FULLSCREEN | pygame.SCALED) if fullscr else 0
         display = PARTICIPANT_DISPLAY_INDEX
         try:
@@ -290,65 +305,7 @@ class _Window:
             self.screen = pygame.display.set_mode(
                 (self.width, self.height), flags, display=display)
         except TypeError:
-            # Very old pygame without the display= kwarg.
             self.screen = pygame.display.set_mode((self.width, self.height), flags)
-        pygame.display.set_caption("Puzzle Game")
-
-        # --- Experimenter window: independent 2nd window, fully guarded so any
-        #     failure leaves the participant window untouched.
-        self.exp_active = False
-        self._exp_win = None
-        self._exp_renderer = None
-        self._Texture = None
-        self._exp_target_pos = None   # pixel (x, y) to force-move the window to
-        self._exp_reassert = 0        # frames left to re-assert that position
-        if SHOW_EXPERIMENTER_INSTRUCTIONS:
-            self._setup_experimenter_window()
-
-        _active_window = self
-
-    def _experimenter_position(self):
-        """Deprecated: placement is now done by moving the window after creation
-        (see _setup_experimenter_window). Kept only to avoid breaking callers."""
-        return EXPERIMENTER_WINDOW_POS
-
-    def _setup_experimenter_window(self):
-        """Create the experimenter text window. On ANY problem, disable quietly."""
-        try:
-            from pygame._sdl2.video import Window as _SDLWindow, Renderer, Texture
-        except Exception:
-            self.exp_active = False
-            return
-        self._Texture = Texture
-        try:
-            self._exp_win = _SDLWindow(
-                title="Experimenter", size=EXPERIMENTER_WINDOW_SIZE,
-                borderless=True)
-            self._exp_renderer = Renderer(self._exp_win)
-            self.exp_active = True
-        except Exception:
-            self.exp_active = False
-            self._exp_win = None
-            self._exp_renderer = None
-            return
-
-        # Window managers (GNOME/Mutter, etc.) often ignore the requested
-        # position when a window is CREATED and smart-place it on the primary
-        # monitor, but they honor an explicit MOVE of the window afterwards. So
-        # we move it after creation and re-assert for a few frames to beat any
-        # WM re-placement that happens as the window maps.
-        if EXPERIMENTER_WINDOW_POS is not None:
-            self._exp_target_pos = tuple(EXPERIMENTER_WINDOW_POS)
-            self._exp_reassert = 20
-            self._move_experimenter()
-
-    def _move_experimenter(self):
-        if not self.exp_active or self._exp_target_pos is None:
-            return
-        try:
-            self._exp_win.position = self._exp_target_pos
-        except Exception:
-            pass
 
     # --- PsychoPy exposes window background as a settable .color -----------
     @property
@@ -367,33 +324,27 @@ class _Window:
 
     def clearBuffer(self):
         self.back.fill(self._bg)
-        if self.exp_active:
+        if self.dual:
             self.exp_back.fill(self._bg)
-
-    def _present_experimenter(self):
-        try:
-            tex = self._Texture.from_surface(self._exp_renderer, self.exp_back)
-            self._exp_renderer.clear()
-            tex.draw()
-            self._exp_renderer.present()
-        except Exception:
-            # Presenting failed mid-run: drop the experimenter window, keep going.
-            self.exp_active = False
 
     def flip(self):
-        self.screen.blit(self.back, (0, 0))
-        pygame.display.flip()
-        if self.exp_active:
-            # Keep nudging the window onto the target monitor for the first
-            # frames, in case the WM repositioned it as it mapped.
-            if self._exp_reassert > 0:
-                self._move_experimenter()
-                self._exp_reassert -= 1
-            self._present_experimenter()
-        _pump()
-        self.back.fill(self._bg)
-        if self.exp_active:
+        if self.dual:
+            self.screen.fill((0, 0, 0))
+            self.screen.blit(
+                pygame.transform.smoothscale(self.back, self._part_rect.size),
+                self._part_rect.topleft)
+            self.screen.blit(
+                pygame.transform.smoothscale(self.exp_back, self._exp_rect.size),
+                self._exp_rect.topleft)
+            pygame.display.flip()
+            _pump()
+            self.back.fill(self._bg)
             self.exp_back.fill(self._bg)
+        else:
+            self.screen.blit(self.back, (0, 0))
+            pygame.display.flip()
+            _pump()
+            self.back.fill(self._bg)
 
     def close(self):
         # Real teardown happens in core.quit(); nothing required here.
@@ -488,8 +439,8 @@ class _TextStim:
         cx, cy = self.win._to_screen(self.pos)
         rect = block.get_rect(center=(cx, cy))
         self.win.back.blit(block, rect)
-        # Mirror TEXT (only) onto the experimenter window while enabled.
-        if getattr(self.win, "exp_active", False) and getattr(self.win, "mirror_text", False):
+        # Mirror TEXT (only) into the experimenter region while enabled.
+        if getattr(self.win, "dual", False) and getattr(self.win, "mirror_text", False):
             self.win.exp_back.blit(block, rect)
 
 
@@ -606,8 +557,14 @@ class _Mouse:
         _pump()
         sx, sy = pygame.mouse.get_pos()
         w = self.win or _active_window
-        # The participant window is a SCALED fullscreen window, so pygame reports
-        # mouse position already in the task's logical space.
+        if getattr(w, "dual", False):
+            # Spanning window: raw position is in whole-desktop pixels. Map it
+            # through the participant region (where the task is shown and the
+            # participant interacts) into the task's logical design space.
+            r = w._part_rect
+            lx = (sx - r.x) * (w.width / r.w)
+            ly = (sy - r.y) * (w.height / r.h)
+            return (lx - w.width / 2, w.height / 2 - ly)
         return (sx - w.width / 2, w.height / 2 - sy)
 
 
