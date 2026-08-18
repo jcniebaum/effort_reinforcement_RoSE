@@ -70,20 +70,21 @@ PARTICIPANT_DISPLAY_INDEX = 1
 # this if the experimenter window ever causes trouble — the task still runs).
 SHOW_EXPERIMENTER_INSTRUCTIONS = True
 
-# Which display index the experimenter monitor is, its resolution, and (optional)
-# an explicit top-left position on that monitor.
+# Which display index the experimenter monitor is, its resolution, and the
+# explicit top-left position it is MOVED to after creation.
 #
-# The most reliable fix if the experimenter window opens on the WRONG monitor is
-# to set EXPERIMENTER_WINDOW_POS explicitly. Run `xrandr --query` and read the
-# two connected lines, e.g.:
-#     HDMI-1 connected primary 1900x1080+0+0      <- offset (0, 0)
-#     HDMI-2 connected 1920x1080+1900+0           <- offset (1900, 0)
-# Set EXPERIMENTER_WINDOW_POS to the offset of the EXPERIMENTER monitor (the one
-# the task is NOT on) and EXPERIMENTER_WINDOW_SIZE to that monitor's resolution.
-# Leave POS = None to auto-place by display index instead.
+# IMPORTANT: EXPERIMENTER_WINDOW_POS must be an explicit (x, y) for the window to
+# be placed reliably — the code moves the window there AFTER creating it, which
+# window managers honor even when they ignore the position at creation time. Use
+# the monitor offsets from `xrandr --query`. Your two monitors are:
+#     HDMI-1  1920x1080+0+0        -> offset (0, 0)      (left)
+#     HDMI-0  1920x1080+1920+0     -> offset (1920, 0)   (right, primary)
+# Set this to the offset of the EXPERIMENTER monitor (the one the task is NOT on).
+# If the experimenter window lands on the participant monitor, switch to the
+# other offset.
 EXPERIMENTER_DISPLAY_INDEX = 0
 EXPERIMENTER_WINDOW_SIZE   = (1920, 1080)
-EXPERIMENTER_WINDOW_POS    = None
+EXPERIMENTER_WINDOW_POS    = (0, 0)
 # ===========================================================================
 
 
@@ -299,30 +300,17 @@ class _Window:
         self._exp_win = None
         self._exp_renderer = None
         self._Texture = None
+        self._exp_target_pos = None   # pixel (x, y) to force-move the window to
+        self._exp_reassert = 0        # frames left to re-assert that position
         if SHOW_EXPERIMENTER_INSTRUCTIONS:
             self._setup_experimenter_window()
 
         _active_window = self
 
     def _experimenter_position(self):
-        """Where to open the experimenter window.
-
-        Explicit EXPERIMENTER_WINDOW_POS wins. Otherwise ask SDL to place the
-        window on a specific display *by index* using SDL_WINDOWPOS_CENTERED_
-        DISPLAY, which is far more reliable than guessing pixel offsets.
-        """
-        if EXPERIMENTER_WINDOW_POS is not None:
-            return EXPERIMENTER_WINDOW_POS
-        idx = EXPERIMENTER_DISPLAY_INDEX
-        try:
-            n = pygame.display.get_num_displays()
-            if idx >= n:
-                idx = max(0, n - 1)
-        except Exception:
-            pass
-        # SDL_WINDOWPOS_CENTERED_DISPLAY(idx) == 0x2FFF0000 | idx, for x and y.
-        val = 0x2FFF0000 | (int(idx) & 0xFFFF)
-        return (val, val)
+        """Deprecated: placement is now done by moving the window after creation
+        (see _setup_experimenter_window). Kept only to avoid breaking callers."""
+        return EXPERIMENTER_WINDOW_POS
 
     def _setup_experimenter_window(self):
         """Create the experimenter text window. On ANY problem, disable quietly."""
@@ -332,24 +320,35 @@ class _Window:
             self.exp_active = False
             return
         self._Texture = Texture
-        # Try placement in order of preference; fall back so the window still
-        # opens (you can then set EXPERIMENTER_WINDOW_POS explicitly).
-        positions = [self._experimenter_position(), None]
-        for pos in positions:
-            try:
-                kwargs = dict(title="Experimenter",
-                              size=EXPERIMENTER_WINDOW_SIZE, borderless=True)
-                if pos is not None:
-                    kwargs["position"] = pos
-                self._exp_win = _SDLWindow(**kwargs)
-                self._exp_renderer = Renderer(self._exp_win)
-                self.exp_active = True
-                return
-            except Exception:
-                continue
-        self.exp_active = False
-        self._exp_win = None
-        self._exp_renderer = None
+        try:
+            self._exp_win = _SDLWindow(
+                title="Experimenter", size=EXPERIMENTER_WINDOW_SIZE,
+                borderless=True)
+            self._exp_renderer = Renderer(self._exp_win)
+            self.exp_active = True
+        except Exception:
+            self.exp_active = False
+            self._exp_win = None
+            self._exp_renderer = None
+            return
+
+        # Window managers (GNOME/Mutter, etc.) often ignore the requested
+        # position when a window is CREATED and smart-place it on the primary
+        # monitor, but they honor an explicit MOVE of the window afterwards. So
+        # we move it after creation and re-assert for a few frames to beat any
+        # WM re-placement that happens as the window maps.
+        if EXPERIMENTER_WINDOW_POS is not None:
+            self._exp_target_pos = tuple(EXPERIMENTER_WINDOW_POS)
+            self._exp_reassert = 20
+            self._move_experimenter()
+
+    def _move_experimenter(self):
+        if not self.exp_active or self._exp_target_pos is None:
+            return
+        try:
+            self._exp_win.position = self._exp_target_pos
+        except Exception:
+            pass
 
     # --- PsychoPy exposes window background as a settable .color -----------
     @property
@@ -385,6 +384,11 @@ class _Window:
         self.screen.blit(self.back, (0, 0))
         pygame.display.flip()
         if self.exp_active:
+            # Keep nudging the window onto the target monitor for the first
+            # frames, in case the WM repositioned it as it mapped.
+            if self._exp_reassert > 0:
+                self._move_experimenter()
+                self._exp_reassert -= 1
             self._present_experimenter()
         _pump()
         self.back.fill(self._bg)
