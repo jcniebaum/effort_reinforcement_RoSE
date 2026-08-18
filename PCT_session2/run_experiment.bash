@@ -7,6 +7,12 @@
 #   * From the file manager: right-click -> "Run as a Program"
 #     (the file must be marked executable first — see docs/task_description.md)
 #
+# The task shows on both monitors on its own (participant monitor = the task,
+# experimenter monitor = instruction text), using your existing EXTENDED display
+# setup. No display/monitor reconfiguration is done here. If the task opens on
+# the wrong monitor, or the dual-screen layout needs adjusting, edit the
+# DUAL-MONITOR CONFIG block at the top of experiment/psychopy_compat.py.
+#
 # A GUI launch has no attached terminal, so all output is also appended to
 # run_experiment.log next to this script. If a click-launch seems to do
 # nothing, that log is the first place to look.

@@ -142,6 +142,33 @@ layer (`experiment/psychopy_compat.py`) that reimplements the handful of
 PsychoPy calls the task uses on top of pygame, so PsychoPy itself is no longer
 required. The experiment logic is otherwise unchanged.
 
+## Showing the task on both monitors
+
+The tower runs two monitors in **extended** mode (the same setup DST uses), and
+this task shows on both using **two independent windows** — the same technique
+DST uses, and the only one that works on both macOS and Linux (a single window
+cannot span two displays on macOS):
+
+- the **participant monitor** shows the full task (a fullscreen window pinned to
+  that display);
+- the **experimenter monitor** shows the instruction **text** only (a second
+  window), mirrored during the instruction phase — no puzzles or images.
+
+Configure this in the DUAL-MONITOR CONFIG block at the top of
+`experiment/psychopy_compat.py`:
+
+- `PARTICIPANT_DISPLAY_INDEX` — which display the task appears on (top priority).
+  If it opens on the wrong monitor, change this (try `0`, `1`, `2`, …).
+- `SHOW_EXPERIMENTER_INSTRUCTIONS` — set `False` to run participant-only (a
+  guaranteed-participant-display fallback; the task still runs fully).
+- `EXPERIMENTER_DISPLAY_INDEX`, `EXPERIMENTER_WINDOW_SIZE`, `EXPERIMENTER_WINDOW_POS`
+  — which monitor the experimenter window goes on, its size, and an optional
+  explicit top-left position (leave `POS = None` to auto-place).
+
+The experimenter window is created independently and fully guarded: if it can't
+be created, the participant task is unaffected. No OS display settings are
+changed, so running this task does not disturb DST in the same session.
+
 ## Directory layout
 
 ```
