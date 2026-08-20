@@ -258,9 +258,6 @@ try:
     logger.info("\nSTEP 10A2b: Inhibition forced order — first task")
     if ctx.should_run("10a2b"):
         instruct_1(inhibition_config, image_paths)
-        # Calibrate at the start of the first forced-choice inhibition set.
-        instruct.show_pre_calibration_prompt(ctx)
-        run_section_calibration(ctx)
         ForcedChoiceBlock(ctx, trial_1, inhibition_config).run(
             list_prefix + "forced_selection.csv", f"{trial_1}_forcedChoice",
             step_label=f"10A2b - forced {trial_1}")
@@ -280,6 +277,8 @@ try:
 
     logger.info("\nSTEP 10A3: Inhibition baseline free choice")
     if ctx.should_run("10a3"):
+        instruct.show_pre_calibration_prompt(ctx)
+        run_section_calibration(ctx)
         instruct.show_baseline_free_choice_instructions(inhibition_config, image_paths)
         FreeChoiceBlock(ctx, inhibition_config, 'baseline').run(
             list_prefix + "baseline.csv", "baseline",
@@ -395,9 +394,9 @@ try:
     # STEP 11a: Reward Training
     logger.info("\nSTEP 11a: Reward Training")
     if ctx.should_run("11a"):
-        instruct.show_reward_training_instructions(inhibition_config, image_paths)
         instruct.show_pre_calibration_prompt(ctx)
         run_section_calibration(ctx)
+        instruct.show_reward_training_instructions(inhibition_config, image_paths)
         TrainingBlock(ctx, inhibition_config, image_paths).run(
             list_prefix + "training.csv", "training",
             step_label="11a - reward training")
@@ -415,9 +414,9 @@ try:
     # STEP 11b: Response Inhibition Post-Training Test
     logger.info("\nSTEP 11b: Response Inhibition Post-Training Test")
     if ctx.should_run("11b"):
-        instruct.show_test_instructions(image_paths)
         instruct.show_pre_calibration_prompt(ctx)
         run_section_calibration(ctx)
+        instruct.show_test_instructions(image_paths)
         FreeChoiceBlock(ctx, inhibition_config, 'test').run(
             list_prefix + "test.csv", "test",
             step_label="11b - inhibition test")
