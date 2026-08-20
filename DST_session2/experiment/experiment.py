@@ -198,9 +198,9 @@ try:
     # STEP 10A3: Baseline free choice (no forced choice in S2)
     logger.info("\nSTEP 10A3: Baseline free choice")
     if ctx.should_run("10a3"):
-        instruct.show_s2_baseline_free_choice_instructions(inhibition_config, image_paths)
         instruct.show_pre_calibration_prompt(ctx)
         run_section_calibration(ctx)
+        instruct.show_s2_baseline_free_choice_instructions(inhibition_config, image_paths)
         FreeChoiceBlock(ctx, inhibition_config, 'baseline').run(
             list_prefix + "baseline_two.csv", "baseline",
             step_label="10A3 - baseline free choice")
@@ -218,9 +218,9 @@ try:
     # STEP 11a: Reward training
     logger.info("\nSTEP 11a: Reward Training")
     if ctx.should_run("11a"):
-        instruct.show_s2_reward_training_instructions(inhibition_config, image_paths)
         instruct.show_pre_calibration_prompt(ctx)
         run_section_calibration(ctx)
+        instruct.show_s2_reward_training_instructions(inhibition_config, image_paths)
         TrainingBlock(ctx, inhibition_config, image_paths).run(
             list_prefix + "training.csv", "training",
             step_label="11a - reward training")
@@ -238,9 +238,9 @@ try:
     # STEP 11b: Inhibition post-training test
     logger.info("\nSTEP 11b: Inhibition post-training test")
     if ctx.should_run("11b"):
-        instruct.show_test_instructions(image_paths)
         instruct.show_pre_calibration_prompt(ctx)
         run_section_calibration(ctx)
+        instruct.show_test_instructions(image_paths)
         FreeChoiceBlock(ctx, inhibition_config, 'test').run(
             list_prefix + "test.csv", "test",
             step_label="11b - inhibition test")
@@ -315,8 +315,6 @@ try:
     logger.info("\nSTEP 11c: Switch post-training test")
     if ctx.should_run("11c"):
         instruct.show_s2_switch_test_instructions(switch_config, image_paths)
-        instruct.show_pre_calibration_prompt(ctx)
-        run_section_calibration(ctx)
         FreeSwitchBlock(ctx, switch_config, "test").run(
             list_prefix + "test_switch.csv", "test_switch",
             step_label="11c - switch test")
