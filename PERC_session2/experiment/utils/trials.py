@@ -25,10 +25,21 @@ persistence rows are written at trial end as before.
 Eye-tracking marker convention (via eyetracker.add_marker):
     1 = puzzle onset      2 = first answer click   3 = Next submitted
     4 = feedback onset    5 = solution screen onset
+
+Calibration policy (2026-11-19): calibrate ONCE, before the first trial.
+    The EYNA calibration GUI runs at session start (setup_eyetracking_system
+    in eyetracking.py) and is never reopened. Before each puzzle a single
+    between-trial drift-check target is still shown and scored, but the
+    result is only printed to the session log — a failed check never pauses
+    recording, never shows "Camera recalibration needed", and never opens the
+    recalibration GUI. EYNA's VerifyCheck.run() is deliberately NOT called
+    (it recalibrates on failure); see _run_drift_check below.
 """
 
 from __future__ import annotations
 
+import random
+import statistics
 import time
 
 import pandas as pd
@@ -38,7 +49,15 @@ from .instructions import show_phase_instruction
 
 _H = 1080  # height-unit conversion (height units = pixels / _H)
 
-_MAX_VERIFY_RETRIES = 3
+# Between-trial drift check (log-only; never recalibrates). Each check shows
+# one fixation target at a random VERIFY_CHECK_POSITIONS location for EYNA's
+# verify-check presentation time (1.25 s on the rig = config.json
+# calibration.presentation_time − 500 ms; 2 s in mouse mode), scores it, and
+# moves on. With 1 attempt the pre-puzzle timing is identical on every trial
+# whether the check passes or fails. Raising this re-shows the target after a
+# failed attempt (each extra attempt adds ~presentation time + 0.5 s, on
+# failing trials only).
+_DRIFT_CHECK_ATTEMPTS = 1
 
 # PERC timing constants. The shared timing.py produces a different timing_params
 # dict (trial_duration / warm_up_frames / frames_per_trial), so these PERC-specific
@@ -71,6 +90,9 @@ def run_experiment_loop(stimuli, eyetracker, verify_check, win_stim,
     # restored afterward (was general_utils.STIM_BACKGROUND_COLOR).
     stim_bg = tuple(win_stim.color)
 
+    # Between-trial drift-check results, summarized in the session log at the end.
+    drift_log = []
+
     # --- Begin continuous recording (eye-tracking mode only) -----------------
     if eyetracker.eye_tracking_enabled:
         eyetracker.start_recording(trial=starting_trial)
@@ -80,7 +102,7 @@ def run_experiment_loop(stimuli, eyetracker, verify_check, win_stim,
         trial_counter = starting_trial
         baseline_puzzles = [r for r in stimuli if r["phase"] == "baseline"]
         for row in baseline_puzzles:
-            _between_trial(win_stim, verify_check, trial_counter, stim_bg)
+            drift_log.append(_between_trial(win_stim, verify_check, trial_counter, stim_bg))
             _, record = run_single_trial(
                 trial=trial_counter, row=row, phase="baseline",
                 win_stim=win_stim, mouse_obj=mouse_obj, resolve_path=resolve_path,
@@ -112,7 +134,7 @@ def run_experiment_loop(stimuli, eyetracker, verify_check, win_stim,
         )
         effort_puzzles = [r for r in stimuli if r["phase"] == "effort"]
         for row in effort_puzzles:
-            _between_trial(win_stim, verify_check, trial_counter, stim_bg)
+            drift_log.append(_between_trial(win_stim, verify_check, trial_counter, stim_bg))
             selected_answer, record = run_single_trial(
                 trial=trial_counter, row=row, phase="effort",
                 win_stim=win_stim, mouse_obj=mouse_obj, resolve_path=resolve_path,
@@ -156,7 +178,7 @@ def run_experiment_loop(stimuli, eyetracker, verify_check, win_stim,
         )
         persistence_puzzles = [r for r in stimuli if r["phase"] == "persistence"]
         for row in persistence_puzzles:
-            _between_trial(win_stim, verify_check, trial_counter, stim_bg)
+            drift_log.append(_between_trial(win_stim, verify_check, trial_counter, stim_bg))
             action, record = run_single_trial_persistence(
                 trial=trial_counter, row=row,
                 win_stim=win_stim, mouse_obj=mouse_obj, resolve_path=resolve_path,
@@ -181,6 +203,7 @@ def run_experiment_loop(stimuli, eyetracker, verify_check, win_stim,
                 eyetracker.stop_recording()
             except Exception as exc:
                 print(f"[run_experiment_loop] stop_recording raised: {exc}")
+        _print_drift_summary(drift_log)
 
 
 # =============================================================================
@@ -672,35 +695,124 @@ def _pin_arrow_cursor(win):
 
 
 def _between_trial(win_stim, verify_check, trial, stim_bg):
-    """Run a between-trial verify-check (eye-tracking mode only), with retries."""
+    """Between-trial drift check: measured and logged, NEVER recalibrates.
+
+    Eye-tracking and mouse modes show one fixation target and log the gaze
+    error; behavioral mode skips the check (nothing to measure). Always
+    returns after a fixed, short time: there is no wait for fixation and no
+    experimenter keypress, whatever the gaze data look like.
+
+    Returns the drift-check result dict (see _run_drift_check), or None.
+    """
     et = getattr(verify_check, "eyetracker", None)
+    if not (et and getattr(et, "eye_tracking_enabled", False)):
+        return None  # Behavioral mode: nothing to verify.
 
-    if et and getattr(et, "eye_tracking_enabled", False):
-        win_stim.color = stim_bg
-        win_stim.flip()
+    win_stim.color = stim_bg
+    win_stim.flip()
 
-    retries = 0
-    while True:
-        if et and not getattr(et, "eye_tracking_enabled", True):
-            # Behavioral mode: nothing to verify.
-            break
-        try:
-            if verify_check.run(trial):
-                break
-            retries += 1
-            if retries >= _MAX_VERIFY_RETRIES:
-                print(
-                    f"[verify] failed {retries}x on trial {trial} — proceeding "
-                    "without ET verification. Behavioral data unaffected."
-                )
-                break
-        except Exception as exc:
-            print(f"[verify] error on trial {trial}: {exc} — proceeding")
-            break
+    try:
+        result = _run_drift_check(verify_check, trial)
+    except Exception as exc:
+        print(f"[drift-check] error on trial {trial}: {exc} — proceeding")
+        result = None
 
-    if et and getattr(et, "eye_tracking_enabled", False):
-        win_stim.color = stim_bg
-        win_stim.flip()
+    win_stim.color = stim_bg
+    win_stim.flip()
+    return result
+
+
+def _run_drift_check(verify_check, trial):
+    """Show one drift-check target, score it with EYNA, and log it — no recalibration.
+
+    Uses the experiment's own EYNA VerifyCheck object (same target image,
+    positions, timing, and error calculation) but runs only the measurement
+    half of VerifyCheck.run() (eyna 5.3.8). The failure half of run() — pause
+    recording, write a -1 recalibration marker, show "Camera recalibration
+    needed", wait for Enter, reopen the calibration GUI — is never reached, so
+    recording runs continuously from the first trial to the last.
+
+    Returns {"trial", "target_px", "error_deg", "threshold_deg", "passed"},
+    or None if the check could not run.
+    """
+    vc = verify_check
+    et = vc.eyetracker
+    mouse_mode = getattr(vc, "mouse_mode", False)
+    status = "Recording Mouse Position" if mouse_mode else "Recording Eye Movements"
+
+    # Same preamble as VerifyCheck.run(): repaint a clean background, then
+    # flush the gaze buffer to disk during this non-critical period.
+    vc.win_stim.clearBuffer()
+    vc.win_stim.flip()
+    if hasattr(et, "flush_buffer"):
+        et.flush_buffer()
+    vc._update_experimenter_screen(status, trial)
+
+    if mouse_mode:
+        if hasattr(et, "set_cursor_visible"):
+            et.set_cursor_visible(True)
+    else:
+        cal = et.calibration_manager
+        if not cal.calibration_complete or cal.coef_x is None or cal.coef_y is None:
+            print(f"[drift-check] trial {trial}: skipped (no calibration model)")
+            return None
+
+    # One target at a random position, scored by EYNA's own routine.
+    target_pos = random.choice(vc.all_target_positions)
+    vc.target_positions = [target_pos]
+    vc.max_attempts = _DRIFT_CHECK_ATTEMPTS
+    vc.initialize_verification()
+    passed = bool(vc.run_verification())
+
+    point = vc.verification_data.get(0)
+    error = float(point["error"]) if point else None
+    threshold = float(getattr(vc, "error_threshold", float("nan")))
+    target_px = (round(target_pos[0] * _H), round(target_pos[1] * _H))
+
+    if error is None:
+        verdict = "no valid gaze samples (blink / track loss)"
+        short = "no gaze data"
+    elif passed:
+        verdict = f"{error:.2f} deg — OK"
+        short = f"{error:.2f} deg OK"
+    else:
+        verdict = f"{error:.2f} deg — over {threshold:.1f} deg threshold"
+        short = f"{error:.2f} deg (over {threshold:.1f})"
+    print(
+        f"[drift-check] trial {trial}: target {target_px} px, {verdict}. "
+        "Continuing (no recalibration)."
+    )
+    vc._update_experimenter_screen(f"{status}  |  drift check: {short}", trial)
+
+    return {
+        "trial": trial,
+        "target_px": target_px,
+        "error_deg": error,
+        "threshold_deg": threshold,
+        "passed": passed,
+    }
+
+
+def _print_drift_summary(drift_log):
+    """Print an end-of-session drift-check summary to the session log."""
+    try:
+        results = [r for r in drift_log if r is not None]
+        if not results:
+            return
+        errors = [r["error_deg"] for r in results if r["error_deg"] is not None]
+        n_ok = sum(1 for r in results if r["passed"])
+        n_no_data = len(results) - len(errors)
+        line = f"[drift-check] summary: {n_ok}/{len(results)} checks within threshold"
+        if errors:
+            line += (
+                f"; error median {statistics.median(errors):.2f} deg, "
+                f"max {max(errors):.2f} deg"
+            )
+        if n_no_data:
+            line += f"; {n_no_data} with no valid gaze samples"
+        print(line + ". Calibrated once at session start; no recalibrations.")
+    except Exception as exc:
+        print(f"[drift-check] could not summarize drift checks: {exc}")
 
 
 def _build_puzzle_stim(win_stim, row, resolve_path):

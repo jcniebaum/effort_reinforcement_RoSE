@@ -94,8 +94,6 @@ def setup_eyetracking_system(exp_info, win_gui, win_stim, global_clock, base_dir
     # can never trip, which keeps the verify-check's fixation-cross display but
     # removes the auto-recalibration. Calibration now happens ONLY at the explicit
     # run_section_calibration() points in experiment.py.
-    # NOTE: if a live test still recalibrates, set verify_check error_threshold in
-    # /opt/eyna/conf/config.json instead (system-wide fallback).
     try:
         verify_check.error_threshold = 999.0   # degrees; unreachable drift
         logger.info("Auto-recalibration disabled (verify-check error_threshold set to 999°)")
